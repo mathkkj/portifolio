@@ -3,16 +3,50 @@ import { useLocale } from "../context/LocaleContext";
 
 export default function Loader() {
   const { t } = useLocale();
+  const [progress, setProgress] = useState(0);
   const [hidden, setHidden] = useState(false);
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    // mesma sequencia do loader antigo: pausa -> fade (0.8s no CSS) -> remove
-    const fade = setTimeout(() => setHidden(true), 300);
-    const remove = setTimeout(() => setGone(true), 300 + 850);
+    const startedAt = performance.now();
+    let finished = false;
+    let fadeTimer: ReturnType<typeof setTimeout> | undefined;
+    let removeTimer: ReturnType<typeof setTimeout> | undefined;
+    let interval: ReturnType<typeof setInterval> | undefined;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      setProgress(100);
+      if (interval) clearInterval(interval);
+      window.removeEventListener("load", onLoad);
+      // pausa curta -> fade (0.8s no CSS) -> remove do DOM
+      fadeTimer = setTimeout(() => setHidden(true), 250);
+      removeTimer = setTimeout(() => setGone(true), 250 + 850);
+    };
+
+    // termina quando a pagina carregar (min. ~0,7s de tela) ou, no maximo, em 1,8s
+    const onLoad = () => {
+      const elapsed = performance.now() - startedAt;
+      if (elapsed >= 700) finish();
+    };
+
+    interval = setInterval(() => {
+      const elapsed = performance.now() - startedAt;
+      setProgress(Math.min(100, Math.round((elapsed / 1800) * 100)));
+      onLoad();
+      if (elapsed >= 1800) finish();
+    }, 50);
+
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad);
+
     return () => {
-      clearTimeout(fade);
-      clearTimeout(remove);
+      finished = true;
+      if (interval) clearInterval(interval);
+      clearTimeout(fadeTimer);
+      clearTimeout(removeTimer);
+      window.removeEventListener("load", onLoad);
     };
   }, []);
 
@@ -27,7 +61,7 @@ export default function Loader() {
         <div className="loader-bar">
           <div className="loader-progress" />
         </div>
-        <span className="loader-percentage">LOADING...</span>
+        <span className="loader-percentage">{hidden ? "LOADING..." : `${progress}%`}</span>
       </div>
     </div>
   );

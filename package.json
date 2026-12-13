@@ -8,7 +8,7 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev --workspace=@portifolio/web & npm run dev --workspace=@portifolio/api & wait",
+    "dev": "npm run build --workspace=@portifolio/shared && (npm run dev --ignore-scripts --workspace=@portifolio/web & npm run dev --ignore-scripts --workspace=@portifolio/api & wait)",
     "dev:web": "npm run dev --workspace=@portifolio/web",
     "dev:api": "npm run dev --workspace=@portifolio/api",
     "dev:mobile": "npm run start --workspace=@portifolio/mobile",

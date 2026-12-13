@@ -16,6 +16,20 @@ export function useVanillaTilt() {
       "max-glare": 0.15,
       gyroscope: false,
     });
-    return () => VanillaTilt.destroy(elements);
+    return () => {
+      // limpeza defensiva: tilt e apenas decorativo, nunca deve derrubar a pagina
+      try {
+        if (typeof VanillaTilt.destroy === "function") {
+          VanillaTilt.destroy(elements);
+        } else {
+          elements.forEach((el) => {
+            const inst = (el as HTMLElement & { vanillaTilt?: { destroy?: () => void } }).vanillaTilt;
+            inst?.destroy?.();
+          });
+        }
+      } catch {
+        /* ignora: sem tilt o site continua funcionando */
+      }
+    };
   }, []);
 }

@@ -13,7 +13,7 @@ declare module "vanilla-tilt" {
   }
   interface VanillaTilt {
     init(elements: NodeListOf<Element> | Element[], options?: TiltOptions): void;
-    destroy(elements: NodeListOf<Element> | Element[]): void;
+    destroy?: (elements: NodeListOf<Element> | Element[]) => void;
   }
   const VanillaTilt: VanillaTilt;
   export default VanillaTilt;

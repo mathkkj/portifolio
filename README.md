@@ -13,9 +13,9 @@ Monorepo npm workspaces migrado do HTML/CSS/JS vanilla:
 
 ```bash
 npm install
-npm run build --workspace=@portifolio/shared   # gera packages/shared/dist
-npm run dev:web     # http://localhost:5173 (proxy /api -> :3333)
-npm run dev:api     # http://localhost:3333
+npm run dev         # web (:5173) + api (:3333) juntos; ja compila o @portifolio/shared antes
+npm run dev:web     # so o front (compila o shared automaticamente via predev)
+npm run dev:api     # so a API (idem)
 npm run dev:mobile  # Expo
 npm run build       # shared + web + api
 npm run typecheck
