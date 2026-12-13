@@ -4,6 +4,10 @@ import VanillaTilt from "vanilla-tilt";
 /** aplica VanillaTilt em todos os [data-tilt] (equivalente ao init global antigo) */
 export function useVanillaTilt() {
   useEffect(() => {
+    // em tela de toque o tilt nao funciona direito e fazia a imagem se
+    // mexer estranho no meio da rolagem; so inicializa com mouse de verdade
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
     const baseOptions = {
       max: 8,
       perspective: 1000,

@@ -281,8 +281,8 @@
         padding: 35px 25px;
     }
 
-    .about-photo img {
-        width: 200px;
+    .about-photo-toggle {
+        width: min(200px, 55vw);
     }
 
 }
@@ -306,8 +306,8 @@
         margin: 4px 0 26px;
     }
 
-    .about-photo img {
-        width: 180px;
+    .about-photo-toggle {
+        width: min(180px, 52vw);
     }
 
     .about-description p {

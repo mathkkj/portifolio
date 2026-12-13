@@ -168,77 +168,6 @@
 }
 
 
-/* celulares e tablets */
-
-@media (max-width: 700px) {
-
-    .floating-character {
-        --orbit-size: clamp(190px, 55vw, 250px);
-        --icon-size: clamp(19px, 5vw, 25px);
-    }
-
-    .character-one {
-        top: 13%;
-        right: clamp(65px, 20vw, 105px);
-        width: clamp(95px, 25vw, 125px);
-    }
-
-    .character-two {
-        bottom: 12%;
-        left: clamp(65px, 20vw, 105px);
-        width: clamp(95px, 25vw, 125px);
-    }
-
-
-
-}
-
-/* celulares e tablets */
-@media (max-width: 700px) {
-
-    .floating-character {
-        --orbit-size: clamp(190px, 55vw, 250px);
-        --icon-size: clamp(19px, 5vw, 25px);
-    }
-
-    .character-one {
-        top: 10%;
-        right: clamp(35px, 12vw, 65px);
-        width: clamp(95px, 25vw, 125px);
-    }
-
-    .character-two {
-        top: auto;
-        bottom: 10%;
-        left: clamp(65px, 20vw, 105px);
-        width: clamp(95px, 25vw, 125px);
-    }
-
-}
-
-/* celulares pequenos */
-@media (max-width: 380px) {
-
-    .floating-character {
-        --orbit-size: 185px;
-        --icon-size: 18px;
-    }
-
-    .character-one {
-        top: 12%;
-        right: 30px;
-        width: 95px;
-    }
-
-    .character-two {
-        top: auto;
-        bottom: 12%;
-        left: 55px;
-        width: 95px;
-    }
-
-}
-
 /* ACESSIBILIDADE */
 
 @media (prefers-reduced-motion: reduce) {
@@ -310,76 +239,6 @@
     transition-delay: 0s, 0s;
 }
 
-/* ========================================
-   PERSONAGENS - RESPONSIVIDADE MOBILE
-======================================== */
-
-@media (max-width: 768px) {
-
-    .floating-characters {
-        position: fixed;
-        inset: 0;
-        overflow: hidden;
-        pointer-events: none;
-    }
-
-    .floating-character {
-        width: clamp(55px, 13vw, 95px);
-        max-width: 22vw;
-    }
-
-}
-
-@media (max-width: 550px) {
-
-    .floating-character {
-        width: clamp(48px, 15vw, 75px);
-        max-width: 20vw;
-        opacity: 0.75;
-    }
-
-}
-
-@media (max-width: 380px) {
-
-    .floating-character {
-        width: 52px;
-        max-width: 18vw;
-        opacity: 0.6;
-    }
-
-}
-
-/* ========================================
-   ORBITAS - AJUSTE MOBILE
-======================================== */
-
-@media (max-width: 700px) {
-
-    .floating-character {
-        --orbit-size: clamp(145px, 40vw, 180px);
-        --icon-size: clamp(16px, 4vw, 21px);
-    }
-
-}
-
-@media (max-width: 550px) {
-
-    .floating-character {
-        --orbit-size: clamp(125px, 36vw, 155px);
-        --icon-size: 17px;
-    }
-
-}
-
-@media (max-width: 380px) {
-
-    .floating-character {
-        --orbit-size: 115px;
-        --icon-size: 16px;
-    }
-
-}
 /* sombra dos personagens: segue o contorno do PNG (drop-shadow usa o
    canal alfa), nao o retangulo da imagem */
 .floating-character > img {
@@ -393,4 +252,58 @@
     filter:
         drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45))
         drop-shadow(0 0 22px rgba(185, 165, 255, 0.35));
+}
+
+/* responsividade consolidada dos personagens
+   (antes eram varios blocos @media repetidos e conflitantes) */
+@media (max-width: 900px) {
+
+    .floating-character {
+        width: clamp(64px, 13vw, 100px);
+        --orbit-size: clamp(150px, 30vw, 200px);
+        --icon-size: clamp(18px, 4vw, 24px);
+    }
+
+    .character-one {
+        top: 10%;
+        right: clamp(20px, 6vw, 48px);
+    }
+
+    .character-two {
+        top: auto;
+        bottom: 8%;
+        left: clamp(20px, 6vw, 48px);
+    }
+
+}
+
+@media (max-width: 560px) {
+
+    .floating-character {
+        width: clamp(52px, 16vw, 72px);
+        --orbit-size: clamp(120px, 38vw, 150px);
+        --icon-size: 17px;
+        opacity: 0.55 !important;
+    }
+
+    .character-one {
+        top: 9%;
+        right: clamp(16px, 7vw, 36px);
+    }
+
+    .character-two {
+        bottom: 6%;
+        left: clamp(16px, 7vw, 36px);
+    }
+
+}
+
+/* telas de toque: o personagem nao captura o toque nem atrapalha a rolagem */
+@media (hover: none), (pointer: coarse) {
+
+    .floating-character {
+        pointer-events: none !important;
+        cursor: default;
+    }
+
 }
