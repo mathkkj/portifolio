@@ -4,20 +4,12 @@ import type { OrbitIcon } from "@portifolio/shared";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
 import { assetUrl } from "../utils/assetUrl";
 
-function shuffle<T>(list: T[]): T[] {
-  const result = [...list];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
 function playOrbit(icons: OrbitIcon[]) {
   return icons.map((item, index) => {
     const total = icons.length;
-    const angle = (((360 / total) * index + (Math.random() - 0.5) * 15) * Math.PI) / 180;
-    const distance = 39 + Math.random() * 8;
+    // angulos padrao: primeiro icone no topo, resto igualmente espacado, sem jitter
+    const angle = (((360 / total) * index - 90) * Math.PI) / 180;
+    const distance = 43;
     return {
       ...item,
       left: `${50 + Math.cos(angle) * distance}%`,
@@ -99,11 +91,10 @@ function FloatingCharacter({ className, orbitId, icons, src, depth, registerRef 
 
 export default function FloatingCharacters() {
   const refs = useRef<Array<HTMLDivElement | null>>([]);
-  // como no orbit_icons.js antigo: embaralha tudo e divide metade/metade
+    // divide metade/metade na ordem da lista (sem embaralhar)
   const halves = useMemo(() => {
-    const shuffled = shuffle(orbitIcons);
-    const half = Math.ceil(shuffled.length / 2);
-    return [shuffled.slice(0, half), shuffled.slice(half)] as const;
+      const half = Math.ceil(orbitIcons.length / 2);
+      return [orbitIcons.slice(0, half), orbitIcons.slice(half)] as const;
   }, []);
 
   useEffect(() => {

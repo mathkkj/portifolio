@@ -62,6 +62,7 @@ export const orbitIcons: OrbitIcon[] = [
   { nome: "CSS", icone: "simple-icons:css", cor: "663399" },
   { nome: "JavaScript", icone: "simple-icons:javascript", cor: "F7DF1E" },
   { nome: "TypeScript", icone: "simple-icons:typescript", cor: "3178C6" },
+  { nome: "Python", icone: "simple-icons:python", cor: "FFD43B" },
   { nome: "React", icone: "simple-icons:react", cor: "61DAFB" },
   { nome: "Node.js", icone: "simple-icons:nodedotjs", cor: "5FA04E" },
   { nome: "Express", icone: "simple-icons:express", cor: "000000", fundo: true },
@@ -72,4 +73,5 @@ export const orbitIcons: OrbitIcon[] = [
   { nome: "itch.io", icone: "simple-icons:itchdotio", cor: "FA5C5C" },
   { nome: "Expo Snack", icone: "simple-icons:expo", cor: "000020", fundo: true },
   { nome: "Construct 2", icone: "mdi:gamepad-variant", cor: "FFFFFF" },
+  { nome: "Linux", icone: "simple-icons:linux", cor: "000000", fundo: true },
 ];
