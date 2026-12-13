@@ -33,6 +33,9 @@ jobs:
           if not chave:
               raise SystemExit("ITCH_API_KEY nao configurada.")
 
+          # Para contar downloads de um projeto novo, adicione aqui uma linha
+          # "id-do-projeto": "https://usuario.itch.io/pagina-do-jogo"
+          # O id e o mesmo campo `id` do projeto em packages/shared/src/projects.ts
           projetos = {
               "rogue-nave": "https://mathkkj.itch.io/roguenave",
               "pesque-e-pegue": "https://mathkkj.itch.io/pesqueepague",

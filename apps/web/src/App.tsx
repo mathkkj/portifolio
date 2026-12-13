@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { projects } from "@portifolio/shared";
+import { projectNumber, projects } from "@portifolio/shared";
 import type { Project } from "@portifolio/shared";
 import { LocaleProvider } from "./context/LocaleContext";
 import { useVanillaTilt } from "./hooks/useVanillaTilt";
@@ -54,6 +54,7 @@ function Site() {
         <ProjectDialog
           key={project.id}
           project={project}
+          numero={projectNumber(project)}
           open={selected?.id === project.id}
           onClose={closeProject}
           onImageView={openImage}

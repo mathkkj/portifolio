@@ -28,7 +28,8 @@ export interface GithubRepo {
 export interface Project {
   /** id usado nas estatísticas (dados/estatisticas.json) e na API */
   id: string;
-  numero: string;
+  /** categoria do projeto — deve existir em projectCategories (projects.ts) */
+  category: string;
   title: string;
   summary: LocalizedText;
   description: LocalizedText;
@@ -39,6 +40,15 @@ export interface Project {
   tags: LocalizedText[];
   gallery: ProjectMedia[];
   github: GithubRepo | null;
+}
+
+export interface ProjectCategory {
+  /** id usado no campo category dos projetos (ex.: "games", "sites") */
+  id: string;
+  /** rotulo da secao no site (ex.: "PORTFÓLIO / 01") */
+  label: LocalizedText;
+  title: LocalizedText;
+  description: LocalizedText;
 }
 
 export interface ContactLink {

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import { contactLinks, projects } from "@portifolio/shared";
+import { contactLinks, projectCategories, projectNumber, projectsOfCategory } from "@portifolio/shared";
 import type { Locale, Project } from "@portifolio/shared";
 import { colors } from "./src/theme";
 
@@ -85,23 +85,29 @@ export default function App() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.label}>PORTFÓLIO / 01</Text>
-        <Text style={styles.title}>
-          {locale === "pt" ? "Desenvolvimento de jogos" : "Game development"}
-        </Text>
-
-        {projects.map((project) => (
-          <View key={project.id} style={styles.card}>
-            <Pressable onPress={() => setExpanded((cur) => (cur === project.id ? null : project.id))}>
-              <Image source={{ uri: asset(project.cover) }} style={styles.cover} resizeMode="cover" />
-              <Text style={styles.cardTitle}>
-                {project.numero} · {project.title}
-              </Text>
-              <Text style={styles.cardSummary}>{project.summary[locale]}</Text>
-            </Pressable>
-            {expanded === project.id && <ProjectDetails project={project} locale={locale} />}
-          </View>
-        ))}
+        {projectCategories.map((category) => {
+          const items = projectsOfCategory(category.id);
+          if (items.length === 0) return null;
+          return (
+            <View key={category.id} style={styles.categorySection}>
+              <Text style={styles.label}>{category.label[locale]}</Text>
+              <Text style={styles.title}>{category.title[locale]}</Text>
+              <Text style={styles.categoryDescription}>{category.description[locale]}</Text>
+              {items.map((project) => (
+                <View key={project.id} style={styles.card}>
+                  <Pressable onPress={() => setExpanded((cur) => (cur === project.id ? null : project.id))}>
+                    <Image source={{ uri: asset(project.cover) }} style={styles.cover} resizeMode="cover" />
+                    <Text style={styles.cardTitle}>
+                      {projectNumber(project)} · {project.title}
+                    </Text>
+                    <Text style={styles.cardSummary}>{project.summary[locale]}</Text>
+                  </Pressable>
+                  {expanded === project.id && <ProjectDetails project={project} locale={locale} />}
+                </View>
+              ))}
+            </View>
+          );
+        })}
 
         <Text style={[styles.label, styles.sectionLabel]}>
           {locale === "pt" ? "CONTATO / 04" : "CONTACT / 04"}
@@ -139,6 +145,8 @@ const styles = StyleSheet.create({
   label: { color: colors.accent2, letterSpacing: 2, fontSize: 12 },
   sectionLabel: { marginTop: 24 },
   title: { color: colors.text, fontSize: 28, fontWeight: "bold", marginBottom: 8 },
+  categorySection: { gap: 16 },
+  categoryDescription: { color: colors.muted, marginBottom: 8 },
   card: { backgroundColor: colors.panel, borderWidth: 1, borderColor: colors.border, borderRadius: 16, overflow: "hidden" },
   cover: { width: "100%", height: 180, backgroundColor: "#000" },
   cardTitle: { color: colors.text, fontSize: 18, fontWeight: "bold", paddingHorizontal: 16, paddingTop: 12 },

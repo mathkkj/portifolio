@@ -7,6 +7,8 @@ import ProjectChart from "./ProjectChart";
 
 interface Props {
   project: Project;
+  /** numero exibido (01, 02...), calculado pela secao/categoria */
+  numero: string;
   open: boolean;
   onClose: () => void;
   onImageView: (src: string, alt: string) => void;
@@ -17,7 +19,7 @@ const LINK_ICONS: Record<string, string> = {
   itch: "https://cdn.simpleicons.org/itchdotio/a6e8ba",
 };
 
-export default function ProjectDialog({ project, open, onClose, onImageView }: Props) {
+export default function ProjectDialog({ project, numero, open, onClose, onImageView }: Props) {
   const { t, locale } = useLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [stats, setStats] = useState<ProjectStats | null>(null);
@@ -102,7 +104,7 @@ export default function ProjectDialog({ project, open, onClose, onImageView }: P
         </button>
 
         <div className="project-dialog-heading">
-          <span className="projects-label">PROJETO / {project.numero}</span>
+          <span className="projects-label">PROJETO / {numero}</span>
           <h2 id={`${project.id}-title`}>{project.title}</h2>
           <p>{t(project.description)}</p>
 
@@ -129,7 +131,7 @@ export default function ProjectDialog({ project, open, onClose, onImageView }: P
         <section className="project-media-section">
           <div className="project-media-heading">
             <div>
-              <span className="projects-label">MEDIA / {project.numero}</span>
+              <span className="projects-label">MEDIA / {numero}</span>
               <h3>{t({ pt: "Galeria de imagens", en: "Image gallery" })}</h3>
             </div>
           </div>

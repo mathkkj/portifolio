@@ -55,6 +55,7 @@ O site reúne projetos desenvolvidos ao longo da minha formação, com páginas 
 - **Tela de carregamento:** barra com progresso real até a página ficar pronta, com tempo máximo para nunca travar a tela.
 - **App mobile:** versão em React Native/Expo com os mesmos projetos, detalhes, links de contato e estatísticas da API.
 - **Monorepo:** dados e tipos dos projetos ficam num pacote compartilhado (`@portifolio/shared`) usado pelo site, pela API e pelo app — projeto novo cadastrado num lugar só aparece nas três.
+- **Categorias extensíveis:** seções de projetos geradas a partir do registro `projectCategories`; categoria ou projeto novo aparece no site, no app e na API sem mexer nos componentes.
 - **Contato:** acesso às minhas redes, GitHub, itch.io e currículo para download.
 - **Design responsivo:** adaptado para diferentes tamanhos de tela.
 
@@ -94,6 +95,7 @@ The website brings together projects created throughout my education, featuring 
 - **Loading screen:** real progress bar until the page is ready, with a maximum time so it never gets stuck.
 - **Mobile app:** React Native/Expo version sharing the same projects, details, contact links and API statistics.
 - **Monorepo:** project data and types live in a shared package (`@portifolio/shared`) used by the website, the API and the app — add a project in one place and it shows up in all three.
+- **Extensible categories:** project sections are generated from the `projectCategories` registry; a new category or project shows up on the website, the app and the API without touching components.
 - **Contact:** access to my social links, GitHub, itch.io and downloadable resume.
 - **Responsive design:** adapted for different screen sizes.
 

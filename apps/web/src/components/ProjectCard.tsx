@@ -5,10 +5,12 @@ import { prefersReducedMotion } from "../hooks/useReducedMotion";
 
 interface Props {
   project: Project;
+  /** numero exibido (01, 02...), calculado pela secao/categoria */
+  numero: string;
   onOpen: (project: Project, trigger: HTMLElement) => void;
 }
 
-export default function ProjectCard({ project, onOpen }: Props) {
+export default function ProjectCard({ project, numero, onOpen }: Props) {
   const { t } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
   const loadedRef = useRef(false);
@@ -70,7 +72,7 @@ export default function ProjectCard({ project, onOpen }: Props) {
             />
           )}
           <span className="project-tile-shade" />
-          <span className="project-tile-number">{project.numero}</span>
+          <span className="project-tile-number">{numero}</span>
           <span className="project-tile-hint" aria-hidden="true">
             ↗
           </span>

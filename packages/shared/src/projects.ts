@@ -1,15 +1,65 @@
-import type { Project } from "./types.js";
+import type { Project, ProjectCategory } from "./types.js";
 import { sameText } from "./types.js";
+
+/**
+ * Categorias dos projetos.
+ *
+ * Para criar uma categoria nova (ex.: "sites", "apps"):
+ * 1. Adicione um item em `projectCategories` abaixo, com um `id` novo.
+ * 2. Use esse mesmo id no campo `category` dos projetos dessa categoria.
+ * 3. Pronto: site, mobile e API criam a seção automaticamente.
+ *
+ * A ordem desta lista e a ordem das seções no site. O numero dos projetos
+ * (01, 02, 03...) e calculado automaticamente dentro da categoria.
+ */
+export const projectCategories: ProjectCategory[] = [
+  {
+    id: "games",
+    label: sameText("PORTFÓLIO / 01"),
+    title: { pt: "Desenvolvimento de jogos", en: "Game development" },
+    description: {
+      pt: "Uma seleção de projetos que desenvolvi ou participei, explorando programação, Game Design e criação de experiências interativas.",
+      en: "A selection of projects I've developed or contributed to, exploring programming, Game Design and interactive experiences.",
+    },
+  },
+];
 
 /**
  * Catalogo unico de projetos.
  * Migrado do index.html (cards/dialogs) + scripts/projetos.js (github).
- * Adicionar um projeto = adicionar um item aqui (web, mobile e API leem daqui).
+ * Adicionar um projeto = copiar o modelo abaixo, colar no array e trocar os
+ * valores (web, mobile e API leem daqui).
+ *
+ * Modelo para copiar:
+ *
+ * {
+ *   id: "nome-do-projeto",              // unico, usado nas estatisticas
+ *   category: "games",                  // id de uma entrada em projectCategories
+ *   title: "Nome do Projeto",
+ *   summary: { pt: "...", en: "..." },  // texto curto do card
+ *   description: { pt: "...", en: "..." }, // texto longo do detalhe
+ *   cover: "assets/projetos/<slug>/capa.png",
+ *   // previewVideo: "assets/projetos/<slug>/preview.mp4", // opcional (hover)
+ *   links: [
+ *     { kind: "github", url: "https://github.com/...", label: { pt: "Ver no GitHub", en: "View on GitHub" } },
+ *     { kind: "itch", url: "https://....itch.io/...", label: { pt: "Jogar no itch.io", en: "Play on itch.io" } },
+ *   ],
+ *   tags: [sameText("React"), { pt: "Site", en: "Website" }],
+ *   gallery: [
+ *     { type: "image", src: "assets/projetos/<slug>/foto-01.png", alt: "...", caption: { pt: "...", en: "..." } },
+ *   ],
+ *   github: { owner: "usuario", repo: "repositorio" }, // ou null, se nao tiver repo publico
+ * },
+ *
+ * Nao precisa informar numero: 01, 02, 03... vem da ordem na categoria.
+ * Coloque os arquivos do projeto em `apps/web/public/assets/projetos/<slug>/`.
+ * Se o projeto tiver downloads no itch.io, adicione o par id -> URL em
+ * `.github/workflows/atualizar-downloads.yml` (dicionario `projetos`).
  */
 export const projects: Project[] = [
   {
     id: "rogue-nave",
-    numero: "01",
+    category: "games",
     title: "RogueNave",
     summary: {
       pt: "Um roguelike com exploração procedural, combate e chefes.",
@@ -64,7 +114,7 @@ export const projects: Project[] = [
   },
   {
     id: "pesque-e-pegue",
-    numero: "02",
+    category: "games",
     title: "Pesque e Pegue",
     summary: {
       pt: "Vencedor da Pizza Jam 2025: um clicker de pesca com captura de peixes, vendas e melhorias.",
@@ -107,7 +157,7 @@ export const projects: Project[] = [
   },
   {
     id: "thirty-seconds",
-    numero: "03",
+    category: "games",
     title: "30 seconds to the end",
     summary: {
       pt: "Top-down shooter desenvolvido para a GMTK Game Jam 2026.",
@@ -155,7 +205,7 @@ export const projects: Project[] = [
   },
   {
     id: "distortia",
-    numero: "04",
+    category: "games",
     title: "DISTORTIA",
     summary: {
       pt: "Um jogo clicker sobre conscientização de fake news, feito para um trabalho de português.",
@@ -212,7 +262,7 @@ export const projects: Project[] = [
   },
   {
     id: "the-arcanum-corsaires",
-    numero: "05",
+    category: "games",
     title: "The Arcanum Corsaires",
     summary: {
       pt: "Metroidvania 2D com combate baseado em reações elementais e escolhas estratégicas.",
@@ -256,4 +306,19 @@ export const projects: Project[] = [
 
 export function getProject(id: string): Project | undefined {
   return projects.find((p) => p.id === id);
+}
+
+/** Projetos de uma categoria, na ordem em que aparecem no site. */
+export function projectsOfCategory(categoryId: string): Project[] {
+  return projects.filter((p) => p.category === categoryId);
+}
+
+/**
+ * Numero exibido do projeto (01, 02, 03...), calculado pela posicao dele
+ * dentro da propria categoria. Assim, reordenar ou adicionar projetos
+ * nao exige renumerar nada na mao.
+ */
+export function projectNumber(project: Project): string {
+  const index = projectsOfCategory(project.category).findIndex((p) => p.id === project.id);
+  return String(Math.max(index, 0) + 1).padStart(2, "0");
 }
