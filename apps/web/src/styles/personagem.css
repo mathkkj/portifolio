@@ -380,3 +380,17 @@
     }
 
 }
+/* sombra dos personagens: segue o contorno do PNG (drop-shadow usa o
+   canal alfa), nao o retangulo da imagem */
+.floating-character > img {
+    transition: filter 0.35s ease;
+}
+
+.floating-character:hover > img,
+.floating-character:active > img,
+.floating-character.is-highlighted > img,
+.floating-character:focus-within > img {
+    filter:
+        drop-shadow(0 12px 22px rgba(0, 0, 0, 0.45))
+        drop-shadow(0 0 22px rgba(185, 165, 255, 0.35));
+}
