@@ -1,6 +1,8 @@
 # mathdev. — Personal Portfolio
 
-## Estrutura atual (React + Node)
+## 🇧🇷 Português (Brasil)
+
+### Estrutura atual (React + Node)
 
 Monorepo npm workspaces migrado do HTML/CSS/JS vanilla:
 
@@ -36,8 +38,6 @@ npm run typecheck
 O `npm run dev` compila o pacote compartilhado automaticamente antes de subir
 web + API, então não é preciso buildar nada à mão para testar. A tela de
 carregamento mostra o progresso e sai sozinha em no máximo ~2 segundos.
-
-### 🇧🇷 Português (Brasil)
 
 O **mathdev.** é meu portfólio pessoal, desenvolvido para apresentar meus projetos, habilidades e experiências nas áreas de desenvolvimento de jogos, Game Design e desenvolvimento web.
 
@@ -77,7 +77,44 @@ O site reúne projetos desenvolvidos ao longo da minha formação, com páginas 
 
 ---
 
-### 🇺🇸 English
+## 🇺🇸 English
+
+### Current Structure (React + Node)
+
+Monorepo npm workspaces migrated from vanilla HTML/CSS/JS:
+
+| Folder | Stack | Description |
+|---|---|---|
+| `apps/web` | React 19 + TypeScript + Vite | Portfolio website built with components (Loader, Header, ProjectCard, ProjectDialog, About, Contact, particles, tilt, charts) |
+| `apps/api` | Node + Express + TypeScript | API: `GET /api/health`, `GET /api/projects[/:id]`, `GET /api/projects/:id/stats`, `GET /api/downloads` |
+| `apps/mobile` | React Native (Expo) + TypeScript | Mobile app consuming `@portifolio/shared` and the API |
+| `packages/shared` | TypeScript | Types + single project/contact/skill dataset used by all 3 apps |
+
+```bash
+npm install
+npm run dev         # web (:5173) + api (:3333) together; builds @portifolio/shared first
+npm run dev:web     # front end only (builds the shared package automatically via predev)
+npm run dev:api     # API only (same)
+npm run dev:mobile  # Expo
+npm run build       # shared + web + api
+npm run typecheck
+```
+
+> In the static deploy (GitHub Pages, via `.github/workflows/deploy-pages.yml`) there is no
+> back end: the front end calls `/api` and, if it doesn't respond, uses the static fallback
+> (GitHub API directly with cache + `apps/web/public/dados/estatisticas.json`),
+> keeping the original website's behavior.
+
+### API Routes (Express)
+
+- `GET /api/health` — server status
+- `GET /api/projects` / `GET /api/projects/:id` — project catalog (comes from `@portifolio/shared`)
+- `GET /api/projects/:id/stats?lang=pt|en` — total commits + monthly chart (GitHub proxy with 1h cache) and itch.io downloads
+- `GET /api/downloads` — itch.io download map updated by the itch.io workflow
+
+The `npm run dev` command automatically builds the shared package before starting
+the web + API, so there's no need to build anything by hand to test it. The loading
+screen shows the progress and exits on its own in at most ~2 seconds.
 
 **mathdev.** is my personal portfolio, developed to showcase my projects, skills and experience in game development, Game Design and web development.
 
@@ -89,7 +126,7 @@ The website brings together projects created throughout my education, featuring 
 - **React components:** the whole site rebuilt as components (`ProjectCard`, `ProjectDialog`, `AboutSection`, `ContactSection`, etc.) with hooks and TypeScript, keeping the original look and copy.
 - **About me:** personal introduction, technical skills and tools.
 - **Internationalization:** Brazilian Portuguese and English support with automatic language selection.
-- **Back-end statistics:** a Node/Express API fetches commits and builds each project GitHub activity chart (Chart.js), plus itch.io download counts — with caching and a static fallback on the Pages deploy.
+- **Back-end statistics:** a Node/Express API fetches commits and builds each project's GitHub activity chart (Chart.js), plus itch.io download counts — with caching and a static fallback on the Pages deploy.
 - **Interactive experience:** animations, visual effects, particles and transitions.
 - **Animated characters:** mouse parallax, orbiting tool icons, click animation, and a `drop-shadow` that follows only the PNG outline (not the image rectangle).
 - **Loading screen:** real progress bar until the page is ready, with a maximum time so it never gets stuck.
