@@ -38,7 +38,7 @@ export default function AboutSection() {
             <h2>{t({ pt: "Sobre mim", en: "About me" })}</h2>
           </div>
 
-          <div className="about-photo" data-tilt>
+          <div className="about-photo">
             <button
               className="about-photo-toggle"
               id="about-photo-toggle"

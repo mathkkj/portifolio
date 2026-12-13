@@ -116,25 +116,14 @@
     opacity: 0;
     visibility: hidden;
 
-    filter: none;
-    transform: scale(1.02);
-
     transition:
         opacity 0.3s ease,
-        transform 0.4s ease,
-        filter 0.4s ease,
         visibility 0.3s;
 }
 
 .about-photo-image.is-active {
     opacity: 1;
     visibility: visible;
-    transform: scale(1);
-}
-
-.about-photo-toggle:hover .about-photo-image.is-active {
-    filter: none;
-    transform: scale(1.03);
 }
 
 .about-photo-toggle:focus-visible {
@@ -390,12 +379,6 @@
     /* foto */
     .about-photo-toggle {
         -webkit-tap-highlight-color: transparent;
-    }
-
-    .about-photo-toggle:active .about-photo-image.is-active,
-    .about-photo-toggle:focus .about-photo-image.is-active {
-        filter: none;
-        transform: scale(1.03);
     }
 
     /* corrigir tamanho da foto no celular */
