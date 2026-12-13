@@ -1443,29 +1443,6 @@ button:focus-visible {
     to { opacity: 1; }
 }
 
-/* fade in e scroll reveal */
-
-.reveal-on-scroll {
-
-    opacity: 0;
-
-    filter: blur(4px);
-
-    transition:
-        opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 1s cubic-bezier(0.22, 1, 0.36, 1);
-
-    transition-delay: var(--reveal-delay, 0ms);
-
-}
-
-.reveal-on-scroll.is-visible {
-
-    opacity: var(--reveal-opacity, 1);
-    filter: blur(0);
-
-}
-
 /* personagens */
 
 .floating-character {
@@ -1481,11 +1458,6 @@ button:focus-visible {
         scroll-behavior: auto;
     }
 
-    .reveal-on-scroll {
-        opacity: var(--reveal-opacity, 1) !important;
-        filter: none !important;
-        transition: none !important;
-    }
 
     .floating-character {
         animation: none !important;
@@ -1531,22 +1503,6 @@ button:focus-visible {
 
 }
 
-/* videos verticais */
-.project-media-item--vertical {
-    width: min(100%, 250px);
-    justify-self: center;
-}
-
-.project-media-item--vertical video {
-    display: block;
-
-    width: 100%;
-    height: auto;
-    aspect-ratio: 9 / 16;
-
-    object-fit: contain;
-    background: #080c0a;
-}
 /* visualizador de imagens */
 .image-viewer {
     position: fixed;
@@ -1712,347 +1668,6 @@ button:focus-visible {
 }
 
 
-/* player personalizado */
-.custom-video-player {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-
-    background: #080c0a;
-    border: 1px solid #26382d;
-    border-radius: 10px;
-}
-
-/* video */
-.custom-video-player video {
-    display: block;
-
-    width: 100%;
-    aspect-ratio: 16 / 9;
-
-    object-fit: contain;
-    background: #080c0a;
-
-    cursor: pointer;
-}
-
-/* controles */
-.video-controls {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    padding: 10px 12px;
-
-    background: linear-gradient(135deg, #17231c, #101713);
-    border-top: 1px solid #26382d;
-}
-/* player de video responsivo */
-
-.custom-video-player {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow: hidden;
-    box-sizing: border-box;
-
-    background: #080c0a;
-    border: 1px solid #26382d;
-    border-radius: 10px;
-}
-
-.custom-video-player video {
-    display: block;
-
-    width: 100%;
-    max-width: 100%;
-
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-
-    background: #080c0a;
-}
-
-/* barra de controles */
-
-.video-controls {
-    display: grid;
-
-    grid-template-columns:
-        34px
-        max-content
-        minmax(0, 1fr)
-        max-content
-        34px
-        38px;
-
-    align-items: center;
-    gap: clamp(4px, 1.5vw, 8px);
-
-    width: 100%;
-    min-width: 0;
-
-    padding: clamp(7px, 2vw, 10px);
-
-    background: linear-gradient(135deg, #17231c, #101713);
-    border-top: 1px solid #26382d;
-}
-
-/* botoes */
-
-.video-controls button {
-    display: grid;
-    place-items: center;
-
-    width: 34px;
-    height: 34px;
-    min-width: 0;
-
-    margin: 0;
-    padding: 0;
-
-    color: #a6e8ba;
-    background: #26382d;
-
-    border: 1px solid #39483d;
-    border-radius: 8px;
-
-    font-family: inherit;
-    font-size: 0.85rem;
-    font-weight: normal;
-    line-height: 1;
-
-    text-align: center;
-    white-space: nowrap;
-
-    cursor: pointer;
-
-    transition:
-        color 0.2s,
-        background 0.2s,
-        transform 0.2s;
-}
-
-/* botao de volume */
-
-.video-mute {
-    width: 38px !important;
-    font-size: 0.72rem !important;
-}
-
-/* hover */
-
-@media (hover: hover) and (pointer: fine) {
-    .video-controls button:hover {
-        color: #0c1110;
-        background: #a6e8ba;
-        transform: translateY(-2px);
-    }
-}
-
-.video-controls button:active {
-    transform: scale(0.95);
-}
-
-/* tempo */
-
-.video-current-time,
-.video-duration {
-    color: #a6b5aa;
-
-    font-family: inherit;
-    font-size: clamp(0.58rem, 2vw, 0.7rem);
-
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-/* barra de progresso */
-
-.video-progress {
-    display: block;
-
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    height: 4px;
-
-    margin: 0;
-
-    accent-color: #a6e8ba;
-    cursor: pointer;
-}
-
-/* videos verticais */
-
-.project-media-item--vertical {
-    width: min(100%, 340px);
-    max-width: 100%;
-    justify-self: center;
-}
-
-.project-media-item--vertical .custom-video-player video {
-    width: 100%;
-    height: min(70vh, 600px);
-    max-height: 70dvh;
-
-    aspect-ratio: 9 / 16;
-    object-fit: contain;
-}
-
-/* celulares */
-
-@media (max-width: 560px) {
-    .video-controls {
-        grid-template-columns:
-            30px
-            max-content
-            minmax(20px, 1fr)
-            max-content
-            30px
-            34px;
-
-        gap: clamp(3px, 1.2vw, 6px);
-        padding: 7px;
-    }
-
-    .video-controls button {
-        width: 30px;
-        height: 30px;
-        font-size: 0.78rem;
-    }
-
-    .video-mute {
-        width: 34px !important;
-        font-size: 0.65rem !important;
-    }
-
-    .video-current-time,
-    .video-duration {
-        font-size: 0.58rem;
-    }
-}
-
-/* celulares muito estreitos */
-
-@media (max-width: 360px) {
-    .video-controls {
-        grid-template-columns:
-            27px
-            max-content
-            minmax(12px, 1fr)
-            max-content
-            27px
-            30px;
-
-        gap: 3px;
-        padding: 6px;
-    }
-
-    .video-controls button {
-        width: 27px;
-        height: 27px;
-        font-size: 0.7rem;
-    }
-
-    .video-mute {
-        width: 30px !important;
-        font-size: 0.6rem !important;
-    }
-
-    .video-current-time,
-    .video-duration {
-        font-size: 0.54rem;
-    }
-}
-
-/* acessibilidade */
-
-@media (prefers-reduced-motion: reduce) {
-    .video-controls button {
-        transition: none;
-    }
-}
-
-.video-controls button:hover {
-    color: #0c1110;
-    background: #a6e8ba;
-    transform: translateY(-2px);
-}
-
-.video-controls button:active {
-    transform: scale(0.92);
-}
-
-/* tempo */
-.video-current-time,
-.video-duration {
-    color: #a6b5aa;
-
-    font-size: 0.7rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-/* barra de progresso */
-.video-progress {
-    flex: 1;
-    min-width: 20px;
-    height: 4px;
-
-    accent-color: #a6e8ba;
-
-    cursor: pointer;
-}
-
-/* videos verticais */
-.project-media-item--vertical {
-    width: min(100%, 340px);
-    justify-self: center;
-}
-
-.project-media-item--vertical .custom-video-player video {
-    width: 100%;
-    height: min(70vh, 600px);
-
-    aspect-ratio: 9 / 16;
-    object-fit: contain;
-}
-
-/* foco por teclado */
-.video-controls button:focus-visible,
-.video-progress:focus-visible {
-    outline: 2px solid #b9a5ff;
-    outline-offset: 3px;
-}
-
-/* celular */
-@media (max-width: 560px) {
-    .video-controls {
-        gap: 6px;
-        padding: 8px;
-    }
-
-    .video-controls button {
-        width: 30px;
-        height: 30px;
-        font-size: 0.8rem;
-    }
-
-    .video-current-time,
-    .video-duration {
-        font-size: 0.62rem;
-    }
-}
-
-/* acessibilidade */
-@media (prefers-reduced-motion: reduce) {
-    .video-controls button {
-        transition: none;
-    }
-}
-
 /* icones dos links */
 .project-link-icon {
     width: 18px;
@@ -2113,9 +1728,6 @@ button:focus-visible {
         min-width: 0;
     }
 
-    .project-media-item--vertical {
-        width: min(100%, 300px);
-    }
 
     .project-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2131,20 +1743,7 @@ button:focus-visible {
         height: 160px;
     }
 
-    .video-controls {
-        gap: 5px;
-        padding: 7px;
-    }
 
-    .video-controls button {
-        width: 28px;
-        height: 28px;
-    }
-
-    .video-current-time,
-    .video-duration {
-        font-size: 0.58rem;
-    }
 }
 
 /* celulares muito estreitos */
@@ -2162,14 +1761,6 @@ button:focus-visible {
         padding: 9px;
     }
 
-    .video-controls {
-        gap: 3px;
-    }
-
-    .video-controls button {
-        width: 25px;
-        height: 25px;
-    }
 
 }
 
@@ -2178,40 +1769,6 @@ button:focus-visible {
         opacity: 0;
         visibility: hidden;
     }
-}
-
-/* ========================================
-   ANIMACAO DE ENTRADA - PROJETOS
-======================================== */
-
-.projects-section.projects-reveal-ready .project-tile {
-    opacity: 0;
-    translate: 0 30px;
-
-    transition:
-        opacity 0.7s ease,
-        translate 0.7s ease;
-
-    transition-delay: var(--reveal-delay, 0s);
-}
-
-/* PROJETOS VISIVEIS */
-
-.projects-section.projects-reveal-ready .project-tile.is-visible {
-    opacity: 1;
-    translate: 0 0;
-}
-
-/* ACESSIBILIDADE */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .projects-section.projects-reveal-ready .project-tile {
-        opacity: 1;
-        translate: none;
-        transition: none;
-    }
-
 }
 
 /* projetos centralizados no celular */

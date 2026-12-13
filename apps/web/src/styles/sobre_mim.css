@@ -239,24 +239,6 @@
 }
 
 
-/* RODAPE */
-
-.about-footer {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-
-    margin-top: auto;
-    padding-top: 20px;
-
-    border-top: 1px solid #292e2b;
-
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.8px;
-}
-
-
 /* ========================================
    RESPONSIVIDADE
 ======================================== */
@@ -324,10 +306,6 @@
         font-size: 0.72rem;
     }
 
-    .about-footer {
-        flex-direction: column;
-        font-size: 0.6rem;
-    }
 
 }
 
