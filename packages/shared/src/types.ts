@@ -1,0 +1,81 @@
+export type Locale = "pt" | "en";
+
+export interface LocalizedText {
+  pt: string;
+  en: string;
+}
+
+export type ProjectLinkKind = "github" | "itch";
+
+export interface ProjectLink {
+  kind: ProjectLinkKind;
+  url: string;
+  label: LocalizedText;
+}
+
+export interface ProjectMedia {
+  type: "image" | "video";
+  src: string;
+  alt: string;
+  caption: LocalizedText;
+}
+
+export interface GithubRepo {
+  owner: string;
+  repo: string;
+}
+
+export interface Project {
+  /** id usado nas estatísticas (dados/estatisticas.json) e na API */
+  id: string;
+  numero: string;
+  title: string;
+  summary: LocalizedText;
+  description: LocalizedText;
+  cover: string;
+  /** vídeo de preview no card (hover); undefined = sem preview */
+  previewVideo?: string;
+  links: ProjectLink[];
+  tags: LocalizedText[];
+  gallery: ProjectMedia[];
+  github: GithubRepo | null;
+}
+
+export interface ContactLink {
+  numero: string;
+  type: string;
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface SkillGroup {
+  numero: string;
+  title: LocalizedText;
+  items: LocalizedText[];
+  tools?: boolean;
+}
+
+export interface OrbitIcon {
+  nome: string;
+  icone: string;
+  cor: string;
+  fundo?: boolean;
+}
+
+export interface ProjectStats {
+  id: string;
+  /** total de commits ou null quando nao ha repo/sem dados */
+  commits: number | string | null;
+  /** downloads no itch.io ou null */
+  downloads: number | null;
+  chart: { labels: string[]; values: number[] } | null;
+}
+
+export function text(locale: Locale, value: LocalizedText): string {
+  return value[locale];
+}
+
+export function sameText(value: string): LocalizedText {
+  return { pt: value, en: value };
+}

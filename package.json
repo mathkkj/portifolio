@@ -1,0 +1,23 @@
+{
+  "name": "portifolio-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@portifolio/web & npm run dev --workspace=@portifolio/api & wait",
+    "dev:web": "npm run dev --workspace=@portifolio/web",
+    "dev:api": "npm run dev --workspace=@portifolio/api",
+    "dev:mobile": "npm run start --workspace=@portifolio/mobile",
+    "build": "npm run build --workspace=@portifolio/shared && npm run build --workspace=@portifolio/web && npm run build --workspace=@portifolio/api",
+    "build:web": "npm run build --workspace=@portifolio/web",
+    "build:api": "npm run build --workspace=@portifolio/api",
+    "typecheck": "npm run typecheck --workspace=@portifolio/shared && npm run typecheck --workspace=@portifolio/web && npm run typecheck --workspace=@portifolio/api && npm run typecheck --workspace=@portifolio/mobile"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

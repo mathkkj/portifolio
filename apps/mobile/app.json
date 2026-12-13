@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "mathdev.",
+    "slug": "mathdev-portifolio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "mathdev",
+    "userInterfaceStyle": "dark",
+    "splash": { "backgroundColor": "#0c1110" },
+    "android": { "package": "com.mathkkj.portifolio" },
+    "ios": { "bundleIdentifier": "com.mathkkj.portifolio" },
+    "plugins": []
+  }
+}

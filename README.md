@@ -1,5 +1,31 @@
 # mathdev. — Personal Portfolio
 
+## Estrutura atual (React + Node)
+
+Monorepo npm workspaces migrado do HTML/CSS/JS vanilla:
+
+| Pasta | Stack | Descrição |
+|---|---|---|
+| `apps/web` | React 19 + TypeScript + Vite | Site do portfólio em componentes (Loader, Header, ProjectCard, ProjectDialog, About, Contact, partículas, tilt, gráficos) |
+| `apps/api` | Node + Express + TypeScript | API: `GET /api/health`, `GET /api/projects[/:id]`, `GET /api/projects/:id/stats`, `GET /api/downloads` |
+| `apps/mobile` | React Native (Expo) + TypeScript | App mobile consumindo `@portifolio/shared` e a API |
+| `packages/shared` | TypeScript | Tipos + dados únicos dos projetos/contatos/skills usados pelas 3 apps |
+
+```bash
+npm install
+npm run build --workspace=@portifolio/shared   # gera packages/shared/dist
+npm run dev:web     # http://localhost:5173 (proxy /api -> :3333)
+npm run dev:api     # http://localhost:3333
+npm run dev:mobile  # Expo
+npm run build       # shared + web + api
+npm run typecheck
+```
+
+> No deploy estático (GitHub Pages, via `.github/workflows/deploy-pages.yml`) não há
+> back-end: o front chama `/api` e, se não responder, usa o fallback estático
+> (GitHub API direto com cache + `apps/web/public/dados/estatisticas.json`),
+> mantendo o comportamento do site original.
+
 ### 🇧🇷 Português (Brasil)
 
 O **mathdev.** é meu portfólio pessoal, desenvolvido para apresentar meus projetos, habilidades e experiências nas áreas de desenvolvimento de jogos, Game Design e desenvolvimento web.

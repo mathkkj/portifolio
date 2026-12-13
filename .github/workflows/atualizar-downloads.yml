@@ -83,7 +83,7 @@ jobs:
               "downloads": downloads
           }
 
-          caminho = Path("dados/estatisticas.json")
+          caminho = Path("apps/web/public/dados/estatisticas.json")
           caminho.parent.mkdir(parents=True, exist_ok=True)
 
           caminho.write_text(
@@ -99,7 +99,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add dados/estatisticas.json
+          git add apps/web/public/dados/estatisticas.json
 
           if git diff --cached --quiet; then
             echo "Nenhuma alteracao nos downloads."

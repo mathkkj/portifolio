@@ -1,0 +1,8 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": { "@portifolio/shared": ["../../packages/shared/dist/index.d.ts"] }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}
