@@ -81,12 +81,27 @@ jobs:
                   nome = urls[endereco]
                   downloads[nome] = int(jogo.get("downloads_count", 0))
 
+          caminho = Path("apps/web/public/dados/estatisticas.json")
+
+          # so atualiza o arquivo (e so commita) se algum numero de
+          # downloads mudou em relacao ao que ta salvo. senao o
+          # updated_at mudava todo dia e gerava commit atoa
+          anterior = None
+          if caminho.exists():
+              try:
+                  anterior = json.loads(caminho.read_text(encoding="utf-8")).get("downloads")
+              except (json.JSONDecodeError, OSError):
+                  anterior = None
+
+          if anterior == downloads:
+              print("Downloads iguais aos salvos, nada pra atualizar.")
+              raise SystemExit(0)
+
           resultado = {
               "updated_at": datetime.now(timezone.utc).isoformat(),
               "downloads": downloads
           }
 
-          caminho = Path("apps/web/public/dados/estatisticas.json")
           caminho.parent.mkdir(parents=True, exist_ok=True)
 
           caminho.write_text(
@@ -109,5 +124,5 @@ jobs:
             exit 0
           fi
 
-          git commit -m "Atualiza estatisticas do itch.io"
+          git commit -m "atualiza estatisticas do itch.io"
           git push
