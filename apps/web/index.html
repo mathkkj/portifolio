@@ -1,31 +1,52 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png" />
-    <meta name="description" content="Portfólio de Matheus Cabral — Game Programmer, Game Designer e Web Developer." />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="mathdev." />
-    <meta property="og:title" content="mathdev. — Portifólio de Matheus Cabral" />
-    <meta property="og:description" content="Game Programmer | Game Designer | Web Developer." />
-    <meta property="og:url" content="https://mathkkj.github.io/portifolio/" />
-    <meta property="og:image" content="https://mathkkj.github.io/portifolio/assets/documentos/cartao_de_visita.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="mathdev. — Portfólio" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="mathdev. — Matheus Cabral" />
-    <meta name="twitter:description" content="Game Programmer | Game Designer | Web Developer." />
-    <meta name="twitter:image" content="https://mathkkj.github.io/portifolio/assets/documentos/cartao_de_visita.png" />
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0c1110" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c1110">
+
+    <!-- redirecionamento exclusivo do GitHub Pages -->
+    <script>
+        if (
+            window.location.hostname === "mathkkj.github.io" &&
+            /^\/portifolio(?:\/|$)/.test(window.location.pathname)
+        ) {
+            window.location.replace("https://mathdev-portifolio.vercel.app/");
+        }
+    </script>
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
+
+    <!-- SEO -->
+    <meta name="description" content="Portfólio de Matheus Cabral — Game Programmer, Game Designer e Web Developer.">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="mathdev.">
+    <meta property="og:title" content="mathdev. — Portfólio de Matheus Cabral">
+    <meta property="og:description" content="Game Programmer | Game Designer | Web Developer.">
+    <meta property="og:url" content="https://mathkkj.github.io/portifolio/">
+    <meta property="og:image" content="https://mathkkj.github.io/portifolio/assets/documentos/cartao_de_visita.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="mathdev. — Portfólio">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="mathdev. — Matheus Cabral">
+    <meta name="twitter:description" content="Game Programmer | Game Designer | Web Developer.">
+    <meta name="twitter:image" content="https://mathkkj.github.io/portifolio/assets/documentos/cartao_de_visita.png">
+
     <title>mathdev.</title>
-  </head>
-  <body>
+</head>
+<body>
     <div id="root"></div>
+
     <script type="module" src="/src/main.tsx"></script>
-  </body>
+</body>
 </html>
