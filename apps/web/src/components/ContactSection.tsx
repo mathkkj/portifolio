@@ -1,5 +1,6 @@
 import { contactLinks } from "@portifolio/shared";
 import { useLocale } from "../context/LocaleContext";
+import { assetUrl } from "../utils/assetUrl";
 
 interface Props {
   onImageView: (src: string, alt: string) => void;
@@ -7,7 +8,7 @@ interface Props {
 
 export default function ContactSection({ onImageView }: Props) {
   const { t } = useLocale();
-  const cardSrc = "assets/documentos/cartao_de_visita.png";
+  const cardSrc = assetUrl("assets/documentos/cartao_de_visita.png");
 
   return (
     <section id="contato" className="contact-section">

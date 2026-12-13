@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { orbitIcons } from "@portifolio/shared";
 import type { OrbitIcon } from "@portifolio/shared";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
+import { assetUrl } from "../utils/assetUrl";
 
 function shuffle<T>(list: T[]): T[] {
   const result = [...list];
@@ -147,7 +148,7 @@ export default function FloatingCharacters() {
         className="character-one"
         orbitId="orbit-web"
         icons={halves[0]}
-        src="assets/desenhos/personagem-01.png"
+        src={assetUrl("assets/desenhos/personagem-01.png")}
         depth={0.7}
         registerRef={register(0)}
       />
@@ -155,7 +156,7 @@ export default function FloatingCharacters() {
         className="character-two"
         orbitId="orbit-games"
         icons={halves[1]}
-        src="assets/desenhos/personagem-02.png"
+        src={assetUrl("assets/desenhos/personagem-02.png")}
         depth={0.4}
         registerRef={register(1)}
       />

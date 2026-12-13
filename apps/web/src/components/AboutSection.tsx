@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { skillGroups } from "@portifolio/shared";
 import { useLocale } from "../context/LocaleContext";
+import { assetUrl } from "../utils/assetUrl";
 
 export default function AboutSection() {
   const { t } = useLocale();
@@ -47,8 +48,8 @@ export default function AboutSection() {
               aria-pressed={showPhoto}
               onClick={() => setShowPhoto((v) => !v)}
             >
-              <img src="assets/sobre/desenho.png" className={`about-photo-image${showPhoto ? "" : " is-active"}`} alt="Meu desenho" />
-              <img src="assets/sobre/eu.jpg" className={`about-photo-image${showPhoto ? " is-active" : ""}`} alt="Minha foto" />
+              <img src={assetUrl("assets/sobre/desenho.png")} className={`about-photo-image${showPhoto ? "" : " is-active"}`} alt="Meu desenho" />
+              <img src={assetUrl("assets/sobre/eu.jpg")} className={`about-photo-image${showPhoto ? " is-active" : ""}`} alt="Minha foto" />
             </button>
             <span className="about-photo-hint">
               {t({ pt: "Clique na imagem para alternar", en: "Click the image to switch" })}

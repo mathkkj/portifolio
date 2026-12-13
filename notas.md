@@ -106,3 +106,14 @@ npm run build       # build completo
 se der erro de tipo depois de editar o shared, rodar
 `npm run build --workspace=@portifolio/shared` e tentar de novo,
 pq o shared compila pra dist/ antes das outras apps usarem
+
+## deploy
+
+- github pages: o workflow roda no push pra main e publica
+  `apps/web/dist`
+- vercel: o `vercel.json` da raiz ja aponta pro build do app web
+  (`npm run build:web` -> `apps/web/dist`), e so conectar o repo la
+- caminho de imagem/video do catalogo (`assets/...` no shared) e
+  relativo de proposito: o site prefixa a base (`./` no build, `/`
+  no dev, via `apps/web/src/utils/assetUrl.ts`) entao funciona na
+  raiz (vercel) e em subpasta (pages). nao colocar "/" no comeco

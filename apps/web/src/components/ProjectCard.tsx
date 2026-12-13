@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import type { Project } from "@portifolio/shared";
 import { useLocale } from "../context/LocaleContext";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
+import { assetUrl } from "../utils/assetUrl";
 
 interface Props {
   project: Project;
@@ -22,7 +23,7 @@ export default function ProjectCard({ project, numero, onOpen }: Props) {
     const video = videoRef.current;
     if (!video) return;
     if (!loadedRef.current) {
-      video.src = project.previewVideo;
+      video.src = assetUrl(project.previewVideo);
       video.load();
       loadedRef.current = true;
     }
@@ -57,12 +58,13 @@ export default function ProjectCard({ project, numero, onOpen }: Props) {
         onPointerLeave={stopPreview}
       >
         <span className="project-tile-media">
-          <img className="project-tile-image" src={project.cover} alt="" loading="lazy" />
+          <img className="project-tile-image" src={assetUrl(project.cover)} alt="" loading="lazy" />
           {project.previewVideo && (
+            // poster e a capa (imagem), o video so carrega no hover
             <video
               ref={videoRef}
               className="project-tile-video"
-              poster={project.previewVideo}
+              poster={assetUrl(project.cover)}
               muted
               loop
               autoPlay

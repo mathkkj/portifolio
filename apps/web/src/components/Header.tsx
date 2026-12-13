@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocale } from "../context/LocaleContext";
+import { assetUrl } from "../utils/assetUrl";
 
 export default function Header() {
   const { t } = useLocale();
@@ -26,7 +27,7 @@ export default function Header() {
           <span />
         </button>
         <nav className={`site-nav${open ? " is-open" : ""}`} id="main-nav">
-          <a href="cv/matheus_cabral_cv.pdf" download="Matheus_Cabral_CV.pdf" onClick={close}>
+          <a href={assetUrl("cv/matheus_cabral_cv.pdf")} download="Matheus_Cabral_CV.pdf" onClick={close}>
             {t({ pt: "Baixar CV", en: "Download CV" })}
           </a>
           <a href="#projetos" onClick={close}>

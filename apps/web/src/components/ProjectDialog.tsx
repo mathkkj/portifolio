@@ -4,6 +4,7 @@ import { useLocale } from "../context/LocaleContext";
 import { fetchProjectStats } from "../services/statsService";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
 import ProjectChart from "./ProjectChart";
+import { assetUrl } from "../utils/assetUrl";
 
 interface Props {
   project: Project;
@@ -136,27 +137,30 @@ export default function ProjectDialog({ project, numero, open, onClose, onImageV
             </div>
           </div>
           <div className="project-media-grid">
-            {project.gallery.map((item) => (
-              <figure key={item.src} className="project-media-item" data-tilt>
-                {item.type === "video" ? (
-                  <video controls playsInline preload="metadata">
-                    <source src={item.src} type="video/mp4" />
-                    Seu navegador não suporta vídeos.
-                  </video>
-                ) : (
-                  <a
-                    href={item.src}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onImageView(item.src, item.alt);
-                    }}
-                  >
-                    <img src={item.src} alt={item.alt} loading="lazy" />
-                  </a>
-                )}
-                <figcaption>{t(item.caption)}</figcaption>
-              </figure>
-            ))}
+            {project.gallery.map((item) => {
+              const src = assetUrl(item.src);
+              return (
+                <figure key={item.src} className="project-media-item" data-tilt>
+                  {item.type === "video" ? (
+                    <video controls playsInline preload="metadata">
+                      <source src={src} type="video/mp4" />
+                      Seu navegador não suporta vídeos.
+                    </video>
+                  ) : (
+                    <a
+                      href={src}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onImageView(src, item.alt);
+                      }}
+                    >
+                      <img src={src} alt={item.alt} loading="lazy" />
+                    </a>
+                  )}
+                  <figcaption>{t(item.caption)}</figcaption>
+                </figure>
+              );
+            })}
           </div>
         </section>
 

@@ -1,4 +1,5 @@
 import type { Locale, Project, ProjectStats } from "@portifolio/shared";
+import { assetUrl } from "../utils/assetUrl";
 
 const API_BASE: string = import.meta.env.VITE_API_URL ?? "/api";
 const CACHE_TTL_MS = 60 * 60 * 1000;
@@ -66,7 +67,7 @@ async function fetchGithubDirect(project: Project, locale: Locale): Promise<Cach
 
 async function fetchDownloadsFallback(): Promise<Record<string, number | null>> {
   try {
-    const res = await fetch(`dados/estatisticas.json?t=${Date.now()}`, { cache: "no-store" });
+    const res = await fetch(`${assetUrl("dados/estatisticas.json")}?t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) return {};
     const data = (await res.json()) as { downloads?: Record<string, number | null> };
     return data.downloads ?? {};
