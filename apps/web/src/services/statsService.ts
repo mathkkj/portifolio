@@ -1,8 +1,8 @@
 import type { Locale, Project, ProjectStats } from "@portifolio/shared";
 import { assetUrl } from "../utils/assetUrl";
 
-const API_BASE: string = import.meta.env.VITE_API_URL ?? "/api";
-const CACHE_TTL_MS = 60 * 60 * 1000;
+const API_BASE: string | null =
+  import.meta.env.VITE_API_URL?.replace(/\/+$/, "") || null; const CACHE_TTL_MS = 60 * 60 * 1000;
 
 interface CachedGithub {
   total: number | string;
@@ -87,46 +87,45 @@ export async function fetchProjectStats(
 ): Promise<ProjectStats> {
   let apiStats: ProjectStats | null = null;
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 6000);
+  // Tenta a API externa somente quando configurada.
+  if (API_BASE) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
 
-  try {
-    const res = await fetch(
-      `${API_BASE}/projects/${project.id}/stats?lang=${locale}`,
-      { signal: controller.signal }
-    );
+    try {
+      const res = await fetch(
+        `${API_BASE}/projects/${project.id}/stats?lang=${locale}`,
+        { signal: controller.signal }
+      );
 
-    if (res.ok) {
-      apiStats = (await res.json()) as ProjectStats;
+      if (res.ok) {
+        apiStats = (await res.json()) as ProjectStats;
+      }
+    } catch (error) {
+      console.warn("[ProjectStats] API indisponível:", error);
+    } finally {
+      clearTimeout(timer);
     }
-  } catch (error) {
-    console.warn(
-      `[ProjectStats] API indisponível para ${project.id}:`,
-      error
-    );
-  } finally {
-    clearTimeout(timer);
   }
 
-  // Se a API não trouxe o gráfico, busca diretamente no GitHub.
-  const hasApiChart =
+  // Verifica se a API realmente retornou um gráfico utilizável.
+  const hasChart =
     Array.isArray(apiStats?.chart?.labels) &&
     apiStats.chart.labels.length > 0 &&
     Array.isArray(apiStats.chart.values) &&
-    apiStats.chart.values.length > 0;
+    apiStats.chart.values.length > 0 &&
+    apiStats.chart.labels.length === apiStats.chart.values.length;
 
-  let github: CachedGithub | null = null;
+  // Busca commits diretamente no GitHub quando necessário.
+  const [github, downloads] = await Promise.all([
+    project.github && !hasChart
+      ? fetchGithubDirect(project, locale)
+      : Promise.resolve(null),
 
-  if (project.github && !hasApiChart) {
-    github = await fetchGithubDirect(project, locale);
-  }
-
-  // Busca downloads caso a API também não tenha fornecido.
-  let downloads: Record<string, number | null> = {};
-
-  if (apiStats?.downloads == null) {
-    downloads = await fetchDownloadsFallback();
-  }
+    apiStats?.downloads == null
+      ? fetchDownloadsFallback()
+      : Promise.resolve({}),
+  ]);
 
   return {
     id: project.id,
@@ -141,9 +140,8 @@ export async function fetchProjectStats(
       downloads[project.id] ??
       null,
 
-    chart:
-      hasApiChart
-        ? apiStats!.chart
-        : github?.chart ?? null,
+    chart: hasChart
+      ? apiStats!.chart
+      : github?.chart ?? null,
   };
 }
