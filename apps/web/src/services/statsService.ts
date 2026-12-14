@@ -117,15 +117,16 @@ export async function fetchProjectStats(
     apiStats.chart.labels.length === apiStats.chart.values.length;
 
   // Busca commits diretamente no GitHub quando necessário.
-  const [github, downloads] = await Promise.all([
-    project.github && !hasChart
-      ? fetchGithubDirect(project, locale)
-      : Promise.resolve(null),
+  const [github, downloads]: [CachedGithub | null, Record<string, number | null>] =
+    await Promise.all([
+      project.github && !hasChart
+        ? fetchGithubDirect(project, locale)
+        : Promise.resolve(null),
 
-    apiStats?.downloads == null
-      ? fetchDownloadsFallback()
-      : Promise.resolve({}),
-  ]);
+      apiStats?.downloads == null
+        ? fetchDownloadsFallback()
+        : Promise.resolve({} as Record<string, number | null>),
+    ]);
 
   return {
     id: project.id,
