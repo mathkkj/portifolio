@@ -265,7 +265,9 @@
     }
 
     .character-one {
-        top: 10%;
+        /* abaixo do header fixo (72px ate 700px): max() garante a folga
+           mesmo em telas baixas/paisagem, onde % sozinho ficava atras dele */
+        top: max(13%, 104px);
         right: clamp(20px, 6vw, 48px);
     }
 
@@ -287,7 +289,9 @@
     }
 
     .character-one {
-        top: 9%;
+        /* header mobile tem 64px: top dispensa 32px abaixo dele
+           (antes 9% punha o personagem atras do header em telas baixas) */
+        top: max(15%, 96px);
         right: clamp(16px, 7vw, 36px);
     }
 
@@ -298,12 +302,24 @@
 
 }
 
-/* telas de toque: o personagem nao captura o toque nem atrapalha a rolagem */
+/* telas de toque: tocar no personagem funciona (pointerdown -> destaque +
+   tween, via onPointerDown/onPointerUp no TSX). touch-action: pan-y deixa
+   a rolagem vertical passar: arrastar sobre ele rola a pagina normalmente
+   (o navegador cancela o gesto e dispara pointercancel, tratado no TSX),
+   sem travar a tela. */
 @media (hover: none), (pointer: coarse) {
 
     .floating-character {
-        pointer-events: none !important;
-        cursor: default;
+        pointer-events: auto !important;
+        cursor: pointer;
+        touch-action: pan-y;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .floating-character > img {
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
     }
 
 }

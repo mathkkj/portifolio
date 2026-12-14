@@ -64,6 +64,12 @@ function FloatingCharacter({ className, orbitId, icons, src, depth, registerRef 
     requestAnimationFrame(() => setClicking(true));
   };
 
+  // soltar o toque (ou o navegador cancelar o gesto porque virou rolagem)
+  const endPress = () => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setHighlighted(false), 900);
+  };
+
   return (
     <div
       ref={registerRef}
@@ -75,16 +81,14 @@ function FloatingCharacter({ className, orbitId, icons, src, depth, registerRef 
         setHighlighted(true);
         replayClick();
       }}
-      onPointerUp={() => {
-        clearTimeout(timer.current);
-        timer.current = setTimeout(() => setHighlighted(false), 900);
-      }}
+      onPointerUp={endPress}
+      onPointerCancel={endPress}
       onAnimationEnd={(e) => {
         if (e.animationName === "character-click") setClicking(false);
       }}
     >
       <OrbitIcons id={orbitId} icons={icons} />
-      <img src={src} alt="" className={clicking ? "click-tween" : undefined} />
+      <img src={src} alt="" draggable={false} className={clicking ? "click-tween" : undefined} />
     </div>
   );
 }

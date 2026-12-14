@@ -18,13 +18,12 @@ export default function ItchGameEmbed({
   const { t } = useLocale();
   const [isPlaying, setIsPlaying] = useState(false);
 
+  // Preview compacto: a proporcao 16/9 so vale para o iframe.
+  // Nela, com space-between, o preview esticava ate ~475px e criava o vazio.
   return (
     <section className="itch-game">
       {!isPlaying ? (
-        <div
-          className="itch-game__preview"
-          style={{ aspectRatio }}
-        >
+        <div className="itch-game__preview">
           {previewVideo && (
             <video
               className="itch-game__preview-video"

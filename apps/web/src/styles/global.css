@@ -756,6 +756,20 @@ button:focus-visible {
 
 /* galeria */
 
+.project-dialog__playable {
+
+    margin: 0 0 26px;
+
+    min-width: 0;
+
+}
+
+.project-dialog__playable .project-media-heading {
+
+    margin-bottom: 12px;
+
+}
+
 .project-media-section {
 
     margin: 26px 0;
@@ -1809,12 +1823,21 @@ button:focus-visible {
 /* browser build */
 
 .itch-game__preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 24px;
 
-  min-height: 140px;
-  padding: 16px 18px;
+  width: 100%;
+  /* Compacto de proposito: sem aspect-ratio 16/9 aqui.
+     A proporcao 16/9 fica apenas no .itch-game__frame (iframe). */
+  min-height: 188px;
+  padding: 20px 22px;
 
   background: #0c1110;
   border: 1px solid #26382d;
@@ -1829,7 +1852,7 @@ button:focus-visible {
   justify-content: space-between;
   gap: 12px;
 
-  padding-bottom: 11px;
+  padding-bottom: 0;
   
 
   font-size: 0.65rem;
@@ -1853,7 +1876,7 @@ button:focus-visible {
   justify-content: space-between;
   gap: 20px;
 
-  padding-top: 17px;
+  padding-top: 0;
 }
 
 .itch-game__details {
@@ -1969,7 +1992,12 @@ button:focus-visible {
 
 @media (max-width: 560px) {
   .itch-game__preview {
-        padding: 14px;
+    min-height: 172px;
+    padding: 16px 14px;
+  }
+
+  .project-dialog__playable {
+    margin-bottom: 20px;
   }
 
   .itch-game__main {
@@ -1996,43 +2024,6 @@ button:focus-visible {
   .itch-game__arrow {
     transition: none;
   }
-}
-
-.itch-game__preview {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  width: 100%;
-  min-height: 0;
-  padding: 22px 24px;
-
-  box-sizing: border-box;
-  background: #0c1110;
-  border: 1px solid #26382d;
-  border-radius: 10px;
-}
-
-
-/* preview do jogo */
-
-.itch-game__preview {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-
-  width: 100%;
-  min-height: 0;
-  padding: 22px 24px;
-  box-sizing: border-box;
-
-  background: #0c1110;
-  border: 1px solid #26382d;
-  border-radius: 10px;
 }
 
 /* video de fundo */
