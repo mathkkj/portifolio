@@ -152,10 +152,17 @@ export const projects: Project[] = [
         alt: "Pesque e Pegue - imagem 02",
         caption: { pt: "Print da gameplay", en: "Screenshot of the gameplay" },
       },
+      {
+        type: "image",
+        src: "assets/projetos/pesque_e_pegue/fundo.png",
+        alt: "Pesque e Pegue - imagem 03",
+        caption: { pt: "Background do jogo", en: "Game background screenshot" },
+      },
     ],
     github: null,
   },
   {
+    itchEmbedUrl: "https://itch.io/embed-upload/18623978?color=3e1b44",
     id: "thirty-seconds",
     category: "games",
     title: "30 seconds to the end",
@@ -204,6 +211,7 @@ export const projects: Project[] = [
     github: { owner: "mathkkj", repo: "GMTK-Jam" },
   },
   {
+    itchEmbedUrl: "https://itch.io/embed-upload/20711553?color=b86f50",
     id: "distortia",
     category: "games",
     title: "DISTORTIA",
@@ -231,6 +239,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
+        
         type: "image",
         src: "assets/projetos/distortia/Gameplay_quarto.png",
         alt: "DISTORTIA - imagem 01",
@@ -261,6 +270,7 @@ export const projects: Project[] = [
     github: null,
   },
   {
+    itchEmbedUrl: "https://itch.io/embed-upload/20853877?color=181c1e",
     id: "the-arcanum-corsaires",
     category: "games",
     title: "The Arcanum Corsaires",
@@ -295,9 +305,33 @@ export const projects: Project[] = [
     gallery: [
       {
         type: "image",
-        src: "assets/projetos/tac/icon.jpeg",
+        src: "assets/projetos/tac/menu.png",
         alt: "the arcanum Corsaires - imagem 01",
-        caption: { pt: "Imagem do projeto.", en: "Project image." },
+        caption: { pt: "Imagem do Menu inicial.", en: "Initial menu screenshot." },
+      },
+      {
+        type: "image",
+        src: "assets/projetos/tac/tutorial.png",
+        alt: "the arcanum Corsaires - imagem 02",
+        caption: { pt: "Imagem do Tutorial.", en: "Tutorial screenshot." },
+      },
+      {
+        type: "image",
+        src: "assets/projetos/tac/zona_grama.png",
+        alt: "the arcanum Corsaires - imagem 03",
+        caption: { pt: "Imagem da Zona de Grama e a feature de pendurar nos cipós.", en: "Screenshot of the Grass Zone and the swing feature." },
+      },
+      {
+        type: "image",
+        src: "assets/projetos/tac/zona_fogo.png",
+        alt: "the arcanum Corsaires - imagem 04",
+        caption: { pt: "Imagem da Zona de Fogo quando você fica muito tempo sem se resfriar na água.", en: "Screenshot of the Fire Zone when you stay too long without cooling down in the water." },
+      },
+      {
+        type: "image",
+        src: "assets/projetos/tac/boss_raio.png",
+        alt: "the arcanum Corsaires - imagem 05",
+        caption: { pt: "Imagem da Rebecca, a mestra dos raios, um boss do jogo.", en: "Screenshot of Rebecca, the lightning master, a boss in the game." },
       },
     ],
     github: { owner: "Night-22", repo: "projeto_gg" },

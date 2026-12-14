@@ -27,6 +27,7 @@ export interface GithubRepo {
 
 export interface Project {
   /** id usado nas estatísticas (dados/estatisticas.json) e na API */
+  itchEmbedUrl?: string;
   id: string;
   /** categoria do projeto — deve existir em projectCategories (projects.ts) */
   category: string;
@@ -40,6 +41,7 @@ export interface Project {
   tags: LocalizedText[];
   gallery: ProjectMedia[];
   github: GithubRepo | null;
+  
 }
 
 export interface ProjectCategory {

@@ -5,9 +5,10 @@ import { fetchProjectStats } from "../services/statsService";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
 import ProjectChart from "./ProjectChart";
 import { assetUrl } from "../utils/assetUrl";
+import ItchGameEmbed from "./ItchGameEmbed";
 
 interface Props {
-  project: Project;
+  project: Project & { itchEmbedUrl?: string };
   /** numero exibido (01, 02...), calculado pela secao/categoria */
   numero: string;
   open: boolean;
@@ -128,6 +129,14 @@ export default function ProjectDialog({ project, numero, open, onClose, onImageV
             </div>
           )}
         </div>
+
+{open && project.itchEmbedUrl && (
+  <ItchGameEmbed
+    src={project.itchEmbedUrl}
+    title={project.title}
+    aspectRatio="16 / 9"
+  />
+)}
 
         <section className="project-media-section">
           <div className="project-media-heading">

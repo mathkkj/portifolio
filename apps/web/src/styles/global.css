@@ -1797,3 +1797,218 @@ button:focus-visible {
     }
 
 }
+
+
+/* itch.io game */
+
+.itch-game {
+  width: 100%;
+  min-width: 0;
+}
+
+/* browser build */
+
+.itch-game__preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 140px;
+  padding: 16px 18px;
+
+  background: #0c1110;
+  border: 1px solid #26382d;
+  border-radius: 10px;
+}
+
+/* build information */
+
+.itch-game__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-bottom: 11px;
+  border-bottom: 1px solid #26382d;
+
+  font-size: 0.65rem;
+  letter-spacing: 1.2px;
+}
+
+.itch-game__meta span:first-child {
+  color: #b9a5ff;
+}
+
+.itch-game__meta span:last-child {
+  color: #718077;
+  font-size: 0.6rem;
+}
+
+/* title and action */
+
+.itch-game__main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding-top: 17px;
+}
+
+.itch-game__details {
+  min-width: 0;
+}
+
+.itch-game__details h4 {
+  margin: 0;
+
+  color: #edf4ef;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.itch-game__details p {
+  margin: 6px 0 0;
+
+  color: #a6b5aa;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* execution button */
+
+.itch-game__play {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+
+  padding: 0 0 3px;
+
+  color: #a6e8ba;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #304638;
+
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.itch-game__play:hover {
+  color: #b9a5ff;
+  border-color: #b9a5ff;
+}
+
+.itch-game__arrow {
+  transition: transform 0.2s ease;
+}
+
+.itch-game__play:hover .itch-game__arrow {
+  transform: translate(2px, -2px);
+}
+
+.itch-game__play:focus-visible {
+  outline: 2px solid #b9a5ff;
+  outline-offset: 4px;
+}
+
+/* game frame */
+
+.itch-game__frame {
+  width: 100%;
+  overflow: hidden;
+
+  background: #080c0a;
+  border: 1px solid #26382d;
+  border-radius: 10px;
+}
+
+.itch-game__frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* compatibility */
+
+.itch-game__notice {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 10px;
+  padding-left: 2px;
+}
+
+.itch-game__notice > span {
+  flex-shrink: 0;
+
+  color: #b9a5ff;
+  font-size: 0.62rem;
+  letter-spacing: 1px;
+}
+
+.itch-game__notice p {
+  margin: 0;
+
+  color: #819087;
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+/* responsive */
+
+@media (max-width: 560px) {
+  .itch-game__preview {
+        padding: 14px;
+  }
+
+  .itch-game__main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .itch-game__details h4 {
+    font-size: 0.95rem;
+  }
+
+  .itch-game__meta {
+    font-size: 0.58rem;
+  }
+
+  .itch-game__notice {
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .itch-game__play,
+  .itch-game__arrow {
+    transition: none;
+  }
+}
+
+.itch-game__preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 0;
+  padding: 22px 24px;
+
+  box-sizing: border-box;
+  background: #0c1110;
+  border: 1px solid #26382d;
+  border-radius: 10px;
+}
