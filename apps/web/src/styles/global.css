@@ -1830,7 +1830,7 @@ button:focus-visible {
   gap: 12px;
 
   padding-bottom: 11px;
-  border-bottom: 1px solid #26382d;
+  
 
   font-size: 0.65rem;
   letter-spacing: 1.2px;
@@ -2011,4 +2011,67 @@ button:focus-visible {
   background: #0c1110;
   border: 1px solid #26382d;
   border-radius: 10px;
+}
+
+
+/* preview do jogo */
+
+.itch-game__preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 0;
+  padding: 22px 24px;
+  box-sizing: border-box;
+
+  background: #0c1110;
+  border: 1px solid #26382d;
+  border-radius: 10px;
+}
+
+/* video de fundo */
+
+.itch-game__preview-video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  opacity: 0.32;
+
+  pointer-events: none;
+}
+
+/* contraste para os elementos */
+
+.itch-game__preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: linear-gradient(
+    90deg,
+    rgba(12, 17, 16, 0.88),
+    rgba(12, 17, 16, 0.58)
+  );
+
+  pointer-events: none;
+}
+
+/* elementos sobre o video */
+
+.itch-game__meta,
+.itch-game__main {
+  position: relative;
+  z-index: 2;
 }

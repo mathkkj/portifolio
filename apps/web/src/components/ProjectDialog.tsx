@@ -21,6 +21,8 @@ const LINK_ICONS: Record<string, string> = {
   itch: "https://cdn.simpleicons.org/itchdotio/a6e8ba",
 };
 
+
+
 export default function ProjectDialog({ project, numero, open, onClose, onImageView }: Props) {
   const { t, locale } = useLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -131,11 +133,33 @@ export default function ProjectDialog({ project, numero, open, onClose, onImageV
         </div>
 
 {open && project.itchEmbedUrl && (
-  <ItchGameEmbed
-    src={project.itchEmbedUrl}
-    title={project.title}
-    aspectRatio="16 / 9"
-  />
+  <section className="project-dialog__playable">
+    <div className="project-media-heading">
+      <div>
+        <span className="projects-label">
+          PLAY / {numero}
+        </span>
+
+        <h3>
+          {t({
+            pt: "Versão para navegador",
+            en: "Browser version",
+          })}
+        </h3>
+      </div>
+    </div>
+
+    <ItchGameEmbed
+      src={project.itchEmbedUrl}
+      title={project.title}
+      previewVideo={
+        project.previewVideo
+          ? assetUrl(project.previewVideo)
+          : undefined
+      }
+      aspectRatio="16 / 9"
+    />
+  </section>
 )}
 
         <section className="project-media-section">
@@ -209,5 +233,6 @@ export default function ProjectDialog({ project, numero, open, onClose, onImageV
         )}
       </div>
     </dialog>
+    
   );
 }

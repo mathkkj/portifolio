@@ -214,6 +214,7 @@ export const projects: Project[] = [
     itchEmbedUrl: "https://itch.io/embed-upload/20711553?color=b86f50",
     id: "distortia",
     category: "games",
+    previewVideo: "assets/projetos/distortia/preview.mp4",
     title: "DISTORTIA",
     summary: {
       pt: "Um jogo clicker sobre conscientização de fake news, feito para um trabalho de português.",
@@ -273,6 +274,7 @@ export const projects: Project[] = [
     itchEmbedUrl: "https://itch.io/embed-upload/20853877?color=181c1e",
     id: "the-arcanum-corsaires",
     category: "games",
+    previewVideo: "assets/projetos/tac/preview.mp4",
     title: "The Arcanum Corsaires",
     summary: {
       pt: "Metroidvania 2D com combate baseado em reações elementais e escolhas estratégicas.",

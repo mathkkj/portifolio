@@ -5,12 +5,14 @@ import { useLocale } from "../context/LocaleContext";
 interface ItchGameEmbedProps {
   src: string;
   title: string;
+  previewVideo?: string;
   aspectRatio?: string;
 }
 
 export default function ItchGameEmbed({
   src,
   title,
+  previewVideo,
   aspectRatio = "16 / 9",
 }: ItchGameEmbedProps) {
   const { t } = useLocale();
@@ -23,6 +25,20 @@ export default function ItchGameEmbed({
           className="itch-game__preview"
           style={{ aspectRatio }}
         >
+          {previewVideo && (
+            <video
+              className="itch-game__preview-video"
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+            >
+              <source src={previewVideo} type="video/mp4" />
+            </video>
+          )}
+
           <div className="itch-game__meta">
             <span>
               {t({
