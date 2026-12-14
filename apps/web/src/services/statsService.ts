@@ -80,21 +80,70 @@ async function fetchDownloadsFallback(): Promise<Record<string, number | null>> 
  * Estatisticas do projeto: tenta a API do back-end (/api/projects/:id/stats);
  * se ela nao existir (deploy estatico), cai para GitHub direto + json local.
  */
-export async function fetchProjectStats(project: Project, locale: Locale): Promise<ProjectStats> {
+
+export async function fetchProjectStats(
+  project: Project,
+  locale: Locale
+): Promise<ProjectStats> {
+  let apiStats: ProjectStats | null = null;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6000);
+
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    const res = await fetch(`${API_BASE}/projects/${project.id}/stats?lang=${locale}`, { signal: controller.signal });
+    const res = await fetch(
+      `${API_BASE}/projects/${project.id}/stats?lang=${locale}`,
+      { signal: controller.signal }
+    );
+
+    if (res.ok) {
+      apiStats = (await res.json()) as ProjectStats;
+    }
+  } catch (error) {
+    console.warn(
+      `[ProjectStats] API indisponível para ${project.id}:`,
+      error
+    );
+  } finally {
     clearTimeout(timer);
-    if (res.ok) return (await res.json()) as ProjectStats;
-    throw new Error(`API ${res.status}`);
-  } catch {
-    const [github, downloads] = await Promise.all([fetchGithubDirect(project, locale), fetchDownloadsFallback()]);
-    return {
-      id: project.id,
-      commits: github ? github.total : null,
-      downloads: downloads[project.id] ?? null,
-      chart: github ? github.chart : null,
-    };
   }
+
+  // Se a API não trouxe o gráfico, busca diretamente no GitHub.
+  const hasApiChart =
+    Array.isArray(apiStats?.chart?.labels) &&
+    apiStats.chart.labels.length > 0 &&
+    Array.isArray(apiStats.chart.values) &&
+    apiStats.chart.values.length > 0;
+
+  let github: CachedGithub | null = null;
+
+  if (project.github && !hasApiChart) {
+    github = await fetchGithubDirect(project, locale);
+  }
+
+  // Busca downloads caso a API também não tenha fornecido.
+  let downloads: Record<string, number | null> = {};
+
+  if (apiStats?.downloads == null) {
+    downloads = await fetchDownloadsFallback();
+  }
+
+  return {
+    id: project.id,
+
+    commits:
+      apiStats?.commits ??
+      github?.total ??
+      null,
+
+    downloads:
+      apiStats?.downloads ??
+      downloads[project.id] ??
+      null,
+
+    chart:
+      hasApiChart
+        ? apiStats!.chart
+        : github?.chart ?? null,
+  };
 }
