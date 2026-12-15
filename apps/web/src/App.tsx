@@ -15,14 +15,21 @@ import ContactSection from "./components/ContactSection";
 import ImageViewer from "./components/ImageViewer";
 import type { ViewerImage } from "./components/ImageViewer";
 import { useMouseSound } from "./hooks/useSomMouse";
+import { useScrollReveal } from "./hooks/useScrollReveal";
+
+
+
 
 function Site() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [viewerImage, setViewerImage] = useState<ViewerImage | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const { enabled, setEnabled } = useMouseSound();
+  const [isLoading, setIsLoading] = useState(true);
 
-  useVanillaTilt();
+  useVanillaTilt()
+  useScrollReveal(!isLoading)
+  
 
   useEffect(() => {
     initItchBuyButton();
@@ -49,7 +56,7 @@ function Site() {
       >
         {enabled ? "Desativar sons" : "Ativar sons"}
       </button>
-      <Loader />
+      <Loader onComplete={() => setIsLoading(false)} />
       <ParticlesBackground />
       <FloatingCharacters />
       <Header />

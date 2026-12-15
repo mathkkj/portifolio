@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { skillGroups } from "@portifolio/shared";
 import { useLocale } from "../context/LocaleContext";
 import { assetUrl } from "../utils/assetUrl";
@@ -6,34 +6,11 @@ import { assetUrl } from "../utils/assetUrl";
 export default function AboutSection() {
   const { t } = useLocale();
   const [showPhoto, setShowPhoto] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-  const profileRef = useRef<HTMLDivElement>(null);
-  const skillsRef = useRef<HTMLDivElement>(null);
-
-  // reveal on scroll (antigo about.js)
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || !("IntersectionObserver" in window)) return;
-    section.classList.add("about-reveal-ready");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 },
-    );
-    [profileRef.current, skillsRef.current].forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
+  
   return (
-    <section id="sobre-mim" className="about-section" ref={sectionRef}>
+    <section id="sobre-mim" className="about-section">
       <div className="about-container">
-        <div className="about-profile" ref={profileRef}>
+        <div className="about-profile scroll-reveal">
           <div className="about-heading">
             <span className="about-label">{t({ pt: "SOBRE / 03", en: "ABOUT / 03" })}</span>
             <h2>{t({ pt: "Sobre mim", en: "About me" })}</h2>
@@ -67,7 +44,7 @@ export default function AboutSection() {
           </div>
         </div>
 
-        <div className="about-skills" ref={skillsRef}>
+        <div className="about-skills scroll-reveal scroll-reveal--delay">
           <div className="about-heading">
             <span className="about-label">{t({ pt: "HABILIDADES / 04", en: "ABILITIES / 04" })}</span>
             <h2>Soft &amp; Hard Skills</h2>

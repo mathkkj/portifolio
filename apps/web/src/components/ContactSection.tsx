@@ -11,15 +11,15 @@ export default function ContactSection({ onImageView }: Props) {
   const cardSrc = assetUrl("assets/documentos/cartao_de_visita.png");
 
   return (
-    <section id="contato" className="contact-section">
-      <div className="contact-container">
-        <div className="contact-heading">
+    <section id="contato" className="contact-section scroll-reveal">
+      <div className="contact-container scroll-reveal">
+        <div className="contact-heading scroll-reveal">
           <span className="contact-label">{t({ pt: "CONTATO / 05", en: "CONTACT / 05" })}</span>
           <h2>{t({ pt: "Manda um zap", en: "Contact me" })}</h2>
           <p>{t({ pt: "Entre em contato comigo ou confira meus outros projetos.", en: "Get in touch with me or check out my other projects." })}</p>
         </div>
 
-        <div className="contact-content">
+        <div className="contact-content scroll-reveal scroll-reveal--delay">
           <div className="contact-links">
             {contactLinks.map((link) => (
               <a

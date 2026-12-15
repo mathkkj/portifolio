@@ -1,7 +1,12 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "../context/LocaleContext";
 
-export default function Loader() {
+interface LoaderProps {
+  onComplete: () => void;
+}
+
+export default function Loader({ onComplete }: LoaderProps) {
+
   const { t } = useLocale();
   const [progress, setProgress] = useState(0);
   const [hidden, setHidden] = useState(false);
@@ -17,12 +22,18 @@ export default function Loader() {
     const finish = () => {
       if (finished) return;
       finished = true;
+
       setProgress(100);
       if (interval) clearInterval(interval);
+
       window.removeEventListener("load", onLoad);
-      // pausa curta -> fade (0.8s no CSS) -> remove do DOM
+
       fadeTimer = setTimeout(() => setHidden(true), 250);
-      removeTimer = setTimeout(() => setGone(true), 250 + 850);
+
+      removeTimer = setTimeout(() => {
+        setGone(true);
+        onComplete();
+      }, 250 + 100);
     };
 
     // termina quando a pagina carregar (min. ~0,7s de tela) ou, no maximo, em 1,8s

@@ -22,7 +22,7 @@ function OrbitIcons({ id, icons }: { id: string; icons: OrbitIcon[] }) {
   const placed = useMemo(() => playOrbit(icons), [icons]);
   const [failed, setFailed] = useState<Set<string>>(new Set());
   return (
-    <div className="orbit-icons" id={id}>
+    <div className="orbit-icons scroll-reveal" id={id}>
       {placed
         .filter((item) => !failed.has(item.icone))
         .map((item) => (
@@ -32,7 +32,7 @@ function OrbitIcons({ id, icons }: { id: string; icons: OrbitIcon[] }) {
             title={item.nome}
             style={{ left: item.left, top: item.top }}
           >
-            <img
+            <img 
               src={`https://api.iconify.design/${item.icone.replace(":", "/")}.svg?color=%23${item.cor}`}
               alt=""
               draggable={false}
@@ -138,7 +138,7 @@ export default function FloatingCharacters() {
   };
 
   return (
-    <div className="floating-characters">
+    <div className="floating-characters scroll-reveal">
       <FloatingCharacter
         className="character-one"
         orbitId="orbit-web"

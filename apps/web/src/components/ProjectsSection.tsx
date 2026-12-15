@@ -28,9 +28,9 @@ export default function ProjectsSection({ onOpen }: Props) {
           id={categoryIndex === 0 ? "projetos" : `projetos-${category.id}`}
           className="projects-section"
         >
-          <div className="projects-container">
+          <div className="projects-container scroll-reveal">
             <div className="projects-heading">
-              <span className="projects-label">{t(category.label)}</span>
+              <span className="projects-label ">{t(category.label)}</span>
               <h2>{t(category.title)}</h2>
               <p>{t(category.description)}</p>
             </div>
