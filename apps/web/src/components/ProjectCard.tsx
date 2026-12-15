@@ -24,7 +24,18 @@ export default function ProjectCard({ project, numero, onOpen, onActivate, onDou
   const { t } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
   const loadedRef = useRef(false);
+  // erros transitórios de rede não devem matar o preview: só desliga
+  // depois de algumas falhas seguidas de carregamento
+  const failedLoadsRef = useRef(0);
   const [noPreview, setNoPreview] = useState(false);
+
+  const handlePreviewError = () => {
+    failedLoadsRef.current += 1;
+    // libera o src para o próximo hover carregar do zero
+    loadedRef.current = false;
+    videoRef.current?.removeAttribute("src");
+    if (failedLoadsRef.current >= 2) setNoPreview(true);
+  };
 
   const playPreview = async () => {
     if (!project.previewVideo || noPreview || prefersReducedMotion()) return;
@@ -38,7 +49,19 @@ export default function ProjectCard({ project, numero, onOpen, onActivate, onDou
     }
     try {
       await video.play();
-    } catch {
+    } catch (error) {
+      // AbortError: o pause() do pointerleave interrompeu um play()
+      // ainda pendente (comum com a rede da Vercel, o vídeo demora a
+      // carregar). Não é falha do preview — só ignora e deixa o
+      // próximo hover tentar de novo.
+      // NotAllowedError: bloqueio momentâneo de autoplay, idem.
+      if (
+        error instanceof DOMException &&
+        (error.name === "AbortError" || error.name === "NotAllowedError")
+      ) {
+        return;
+      }
+      // demais erros (ex.: codec não suportado) são permanentes
       setNoPreview(true);
     }
   };
@@ -85,7 +108,7 @@ export default function ProjectCard({ project, numero, onOpen, onActivate, onDou
               autoPlay
               playsInline
               tabIndex={-1}
-              onError={() => setNoPreview(true)}
+              onError={handlePreviewError}
             />
           )}
           <span className="project-tile-shade" />
