@@ -65,8 +65,6 @@ O site roda em `http://localhost:5173` e a API em `http://localhost:3333`.
 - `GET /api/projects/:id/stats?lang=pt|en` — estatísticas e atividade no GitHub.
 - `GET /api/downloads` — dados de downloads do itch.io.
 
-No deploy do GitHub Pages, o site funciona sem o back-end: quando a API não está disponível, utiliza dados estáticos e consulta direta à API do GitHub.
-
 ---
 
 ## 🇺🇸 English
@@ -129,8 +127,6 @@ The website runs at `http://localhost:5173` and the API at `http://localhost:333
 - `GET /api/projects` and `GET /api/projects/:id` — project list and details.
 - `GET /api/projects/:id/stats?lang=pt|en` — statistics and GitHub activity.
 - `GET /api/downloads` — itch.io download data.
-
-On GitHub Pages, the website runs without the back end. When the API is unavailable, it uses static data and fetches GitHub information directly.
 
 ---
 
