@@ -52,7 +52,7 @@ export const skillGroups: SkillGroup[] = [
       sameText("VS Code"),
       sameText("npm"),
       sameText("Vite"),
-      sameText("Vercel"),
+      sameText("Vercel & Netlify"),
       sameText("Fedora Linux"),
     ],
   },

@@ -49,13 +49,6 @@ function Site() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setEnabled((current) => !current)}
-        aria-pressed={enabled}
-      >
-        {enabled ? "Desativar sons" : "Ativar sons"}
-      </button>
       <Loader onComplete={() => setIsLoading(false)} />
       <ParticlesBackground />
       <FloatingCharacters />
