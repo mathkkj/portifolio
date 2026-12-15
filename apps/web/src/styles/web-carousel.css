@@ -1,0 +1,358 @@
+
+/* WEB CAROUSEL  */
+
+.web-carousel__expanded {
+  position: relative;
+  isolation: isolate;
+
+  width: 100vw;
+  max-width: none;
+
+  margin-left: calc(50% - 50vw);
+
+  padding: 25px 0 24px;
+
+  overflow: hidden;
+
+  color: #edf4ef;
+  background: #080a09;
+}
+
+/* textura e iluminacao */
+
+.web-carousel__expanded::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      rgba(48, 55, 49, 0.28),
+      transparent 70%
+    ),
+    linear-gradient(
+      180deg,
+      #090b0a,
+      #050706
+    );
+
+  pointer-events: none;
+}
+
+.web-carousel__expanded::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  opacity: 0.13;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+
+  pointer-events: none;
+}
+
+/* toolbar */
+
+.web-carousel__toolbar {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.web-carousel__counter {
+  color: #a6e8ba;
+
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.web-carousel__close {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 8px 0;
+
+  color: #a6b5aa;
+
+  background: none;
+  border: none;
+
+  font: inherit;
+  font-size: 0.75rem;
+
+  cursor: pointer;
+
+  transition: color 0.25s ease;
+}
+
+.web-carousel__close span {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.web-carousel__close:hover {
+  color: #a6e8ba;
+}
+
+/* swiper */
+
+.web-carousel__swiper {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+
+  height: clamp(390px, 49vw, 550px);
+
+  padding: 30px 0 65px;
+
+  overflow: visible;
+}
+
+.web-carousel__swiper .swiper-wrapper {
+  align-items: center;
+}
+
+/* slides */
+
+.web-carousel__slide {
+  width: clamp(280px, 46vw, 470px);
+
+  height: clamp(270px, 39vw, 405px);
+
+  flex-shrink: 0;
+}
+
+/* transformando ProjectCard em uma imagem limpa */
+
+.web-carousel__slide .project-tile {
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background: transparent;
+
+  border: none;
+  border-radius: 0;
+
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+
+  transition: filter 0.6s ease;
+}
+
+.web-carousel__slide .project-tile:hover {
+  transform: none;
+  border-color: transparent;
+}
+
+.web-carousel__slide .project-tile-button {
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  border-radius: 0;
+}
+
+.web-carousel__slide .project-tile-media {
+  width: 100%;
+  height: 100%;
+
+  aspect-ratio: auto;
+
+  overflow: hidden;
+
+  background: #101311;
+
+  border-radius: 0;
+}
+
+.web-carousel__slide .project-tile-image,
+.web-carousel__slide .project-tile-video {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* removendo informacoes sobrepostas */
+
+.web-carousel__slide .project-tile-shade,
+.web-carousel__slide .project-tile-number,
+.web-carousel__slide .project-tile-hint,
+.web-carousel__slide .project-tile-copy {
+  display: none !important;
+}
+
+/* profundidade visual */
+
+.web-carousel__slide {
+  transition: filter 0.7s ease;
+}
+
+.web-carousel__slide:not(.swiper-slide-active) {
+  filter: brightness(0.62) saturate(0.8);
+}
+
+.web-carousel__slide.swiper-slide-active {
+  filter: brightness(1) saturate(1);
+}
+
+/* sombras padrao do coverflow removidas */
+
+.web-carousel__swiper .swiper-slide-shadow-left,
+.web-carousel__swiper .swiper-slide-shadow-right {
+  display: none !important;
+}
+
+/* paginacao minimalista */
+
+.web-carousel__swiper .swiper-pagination {
+  bottom: 12px !important;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+}
+
+.web-carousel__swiper .swiper-pagination-bullet {
+  width: 17px;
+  height: 2px;
+
+  margin: 0 !important;
+
+  border-radius: 0;
+
+  background: #667169;
+
+  opacity: 0.55;
+
+  transition:
+    width 0.35s ease,
+    background 0.35s ease,
+    opacity 0.35s ease;
+}
+
+.web-carousel__swiper .swiper-pagination-bullet-active {
+  width: 30px;
+
+  background: #a6e8ba;
+
+  opacity: 1;
+}
+
+/* rodape */
+
+.web-carousel__footer {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+  padding: 0 32px;
+
+  min-height: 36px;
+}
+
+.web-carousel__footer-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #edf4ef;
+
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.web-carousel__footer-label span {
+  color: #a6e8ba;
+}
+
+.web-carousel__scroll {
+  position: absolute;
+  right: 32px;
+
+  color: #8c9690;
+
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 700px) {
+  .web-carousel__expanded {
+    padding-top: 20px;
+  }
+
+  .web-carousel__toolbar {
+    padding: 0 20px;
+  }
+
+  .web-carousel__swiper {
+    height: clamp(330px, 95vw, 420px);
+
+    padding: 25px 0 60px;
+  }
+
+  .web-carousel__slide {
+    width: min(80vw, 390px);
+
+    height: clamp(230px, 68vw, 310px);
+  }
+
+  .web-carousel__footer {
+    padding: 0 20px;
+  }
+
+  .web-carousel__scroll {
+    right: 20px;
+  }
+}
+
+@media (max-width: 420px) {
+  .web-carousel__footer-label {
+    font-size: 0.58rem;
+  }
+
+  .web-carousel__scroll {
+    font-size: 0.55rem;
+  }
+}
+
+/* acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .web-carousel__slide,
+  .web-carousel__close,
+  .web-carousel__swiper .swiper-pagination-bullet {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Project, ProjectStats } from "@portifolio/shared";
+import type { Project, ProjectLinkKind, ProjectStats } from "@portifolio/shared";
 import { useLocale } from "../context/LocaleContext";
 import { fetchProjectStats } from "../services/statsService";
 import { prefersReducedMotion } from "../hooks/useReducedMotion";
@@ -9,16 +9,22 @@ import ItchGameEmbed from "./ItchGameEmbed";
 
 interface Props {
   project: Project & { itchEmbedUrl?: string };
-  /** numero exibido (01, 02...), calculado pela secao/categoria */
+  /** numero exibido (01, 02...), unico no site inteiro (ver projectNumber) */
   numero: string;
   open: boolean;
   onClose: () => void;
   onImageView: (src: string, alt: string) => void;
 }
 
-const LINK_ICONS: Record<string, string> = {
+// Um icone por ProjectLinkKind: tipo Record garante que nenhum tipo
+// de link fique sem icone ao ser adicionado em types.ts.
+const LINK_ICONS: Record<ProjectLinkKind, string> = {
   github: "https://cdn.simpleicons.org/github/a6e8ba",
   itch: "https://cdn.simpleicons.org/itchdotio/a6e8ba",
+  // "web" nao e uma marca, entao nao esta no Simple Icons:
+  // globo mdi:web via Iconify (mesmo padrao de FloatingCharacters),
+  // na mesma cor dos demais icones.
+  web: "https://api.iconify.design/mdi/web.svg?color=%23a6e8ba",
 };
 
 
@@ -137,7 +143,7 @@ export default function ProjectDialog({ project, numero, open, onClose, onImageV
     <div className="project-media-heading">
       <div>
         <span className="projects-label">
-          PLAY / {numero}
+          PLAY
         </span>
 
         <h3>
@@ -165,7 +171,7 @@ export default function ProjectDialog({ project, numero, open, onClose, onImageV
         <section className="project-media-section">
           <div className="project-media-heading">
             <div>
-              <span className="projects-label">MEDIA / {numero}</span>
+              <span className="projects-label">MEDIA</span>
               <h3>{t({ pt: "Galeria de imagens", en: "Image gallery" })}</h3>
             </div>
           </div>
@@ -211,6 +217,7 @@ export default function ProjectDialog({ project, numero, open, onClose, onImageV
               <span>commits</span>
             </div>
           </div>
+          {project.category === "games" && (
           <div className="project-stat">
             <span className="stat-symbol">↓</span>
             <div>
@@ -218,6 +225,7 @@ export default function ProjectDialog({ project, numero, open, onClose, onImageV
               <span>{t({ pt: "downloads no itch.io", en: "itch.io downloads" })}</span>
             </div>
           </div>
+          )}
         </div>
 
         {project.github && (

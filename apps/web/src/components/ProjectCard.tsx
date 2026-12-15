@@ -6,12 +6,21 @@ import { assetUrl } from "../utils/assetUrl";
 
 interface Props {
   project: Project;
-  /** numero exibido (01, 02...), calculado pela secao/categoria */
+  /** numero exibido (01, 02...), unico no site inteiro (ver projectNumber) */
   numero: string;
   onOpen: (project: Project, trigger: HTMLElement) => void;
+  /**
+   * Substitui o clique padrao (abrir o dialog). Usado pelo carrossel web:
+   * clicar em um slide lateral centraliza o projeto no carrossel.
+   */
+  onActivate?: (project: Project, trigger: HTMLElement) => void;
+  /** Disparo em clique duplo, quando informado (ex.: carrossel web). */
+  onDoubleActivate?: (project: Project, trigger: HTMLElement) => void;
+  hint?: string;
+  actionLabel?: string;
 }
 
-export default function ProjectCard({ project, numero, onOpen }: Props) {
+export default function ProjectCard({ project, numero, onOpen, onActivate, onDoubleActivate, hint = "↗", actionLabel }: Props) {
   const { t } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
   const loadedRef = useRef(false);
@@ -47,13 +56,19 @@ export default function ProjectCard({ project, numero, onOpen }: Props) {
         className="project-tile-button"
         type="button"
         id={`open-${project.id}`}
-        aria-haspopup="dialog"
-        aria-controls={`${project.id}-details`}
-        aria-label={`Ver detalhes do ${project.title}`}
+        aria-haspopup={onActivate ? undefined : "dialog"}
+        aria-controls={onActivate ? undefined : `${project.id}-details`}
+        aria-label={actionLabel ?? `Ver detalhes do ${project.title}`}
         onClick={(e) => {
           stopPreview();
-          onOpen(project, e.currentTarget);
+          if (onActivate) onActivate(project, e.currentTarget);
+          else onOpen(project, e.currentTarget);
         }}
+        onDoubleClick={
+          onDoubleActivate
+            ? (e) => onDoubleActivate(project, e.currentTarget)
+            : undefined
+        }
         onPointerEnter={() => void playPreview()}
         onPointerLeave={stopPreview}
       >
@@ -76,7 +91,7 @@ export default function ProjectCard({ project, numero, onOpen }: Props) {
           <span className="project-tile-shade" />
           <span className="project-tile-number">{numero}</span>
           <span className="project-tile-hint" aria-hidden="true">
-            ↗
+            {hint}
           </span>
           <span className="project-tile-copy">
             <span className="project-tile-title">{project.title}</span>

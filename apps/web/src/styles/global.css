@@ -9,6 +9,9 @@
 html {
 
     scroll-behavior: smooth;
+    /* respiro para o header fixo nas ancoras nativas (acesso direto por URL);
+       os cliques do menu sao tratados no Header.tsx, alinhando o titulo */
+    scroll-padding-top: 88px;
 
 }
 
@@ -32,12 +35,6 @@ main {
     position: relative;
     z-index: 2;
     padding-top: 72px;
-}
-
-section[id] {
-
-    scroll-margin-top: 90px;
-
 }
 
 a:focus-visible,
@@ -670,7 +667,7 @@ button:focus-visible {
 
     position: relative;
 
-    padding: 28px;
+    padding: 32px 28px 28px;
 
 }
 
@@ -726,7 +723,7 @@ button:focus-visible {
 
 .project-dialog-heading {
 
-    margin-bottom: 24px;
+    margin-bottom: 28px;
 
     padding-right: 20px;
 
@@ -772,7 +769,7 @@ button:focus-visible {
 
 .project-media-section {
 
-    margin: 26px 0;
+    margin: 32px 0 26px;
 
 }
 
@@ -1078,6 +1075,9 @@ button:focus-visible {
 
     gap: 16px;
 
+    /* respiro entre a descricao e os links no topo do dialog */
+    margin-top: 16px;
+
 }
 
 .project-link {
@@ -1235,9 +1235,9 @@ button:focus-visible {
         --reveal-opacity: 0.55;
     }
 
-    section[id] {
+    html {
 
-        scroll-margin-top: 76px;
+        scroll-padding-top: 80px;
 
     }
 
@@ -1834,9 +1834,9 @@ button:focus-visible {
   gap: 24px;
 
   width: 100%;
-  /* Compacto de proposito: sem aspect-ratio 16/9 aqui.
-     A proporcao 16/9 fica apenas no .itch-game__frame (iframe). */
-  min-height: 188px;
+  /* Mesma proporcao do iframe: 16/9. Sem isso, com min-height fixo,
+     a previa virava uma faixa larga demais (~844x188) em relacao a largura. */
+  aspect-ratio: 16 / 9;
   padding: 20px 22px;
 
   background: #0c1110;
@@ -1992,8 +1992,10 @@ button:focus-visible {
 
 @media (max-width: 560px) {
   .itch-game__preview {
-    min-height: 172px;
-    padding: 16px 14px;
+    /* Mantem o 16/9 tambem no mobile; espacos menores para o
+       conteudo caber na altura proporcional (largura menor). */
+    gap: 12px;
+    padding: 14px;
   }
 
   .project-dialog__playable {
@@ -2003,7 +2005,7 @@ button:focus-visible {
   .itch-game__main {
     align-items: flex-start;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
   }
 
   .itch-game__details h4 {
@@ -2050,11 +2052,21 @@ button:focus-visible {
   inset: 0;
   z-index: 1;
 
-  background: linear-gradient(
-    90deg,
-    rgba(12, 17, 16, 0.88),
-    rgba(12, 17, 16, 0.58)
-  );
+  /* Clareia o meio para mostrar o video e escurece topo/base,
+     onde ficam meta e titulo/botao, na previa 16/9 mais alta. */
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 17, 16, 0.82),
+      rgba(12, 17, 16, 0.12) 38%,
+      rgba(12, 17, 16, 0.12) 55%,
+      rgba(12, 17, 16, 0.88)
+    ),
+    linear-gradient(
+      90deg,
+      rgba(12, 17, 16, 0.55),
+      rgba(12, 17, 16, 0) 70%
+    );
 
   pointer-events: none;
 }
@@ -2065,4 +2077,216 @@ button:focus-visible {
 .itch-game__main {
   position: relative;
   z-index: 2;
+}
+
+/* projetos web: carrossel (Swiper) */
+
+.web-carousel {
+  min-width: 0;
+}
+
+.web-carousel__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  margin-bottom: 8px;
+}
+
+.web-carousel__counter {
+  color: #b9a5ff;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+}
+
+/* Palco coverflow: hierarquia visual continua — o projeto ativo domina
+   o centro e os vizinhos aparecem parcialmente, menores, inclinados
+   e recuados (rotateY/translateZ/scale do efeito + regras abaixo). */
+.web-carousel__swiper {
+  /* respiro superior: o slide ativo nao encosta no contador nem nos
+     cantos dos vizinhos ao ser centralizado pelo clique */
+  padding: 30px 0 16px;
+}
+
+/* largura do slide no coverflow (slidesPerView: "auto") */
+.web-carousel__swiper .web-carousel__slide {
+  width: min(58%, 580px);
+}
+
+/* um so projeto: slide central ocupa a largura toda */
+.web-carousel__swiper--single .web-carousel__slide {
+  width: min(100%, 740px);
+}
+
+.web-carousel__swiper .project-tile {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+
+  transition:
+    border-color 0.25s,
+    transform 0.55s ease,
+    opacity 0.45s ease,
+    filter 0.45s ease;
+}
+
+/* destaque do slide ativo: maior que os demais, com sombra projetada */
+.web-carousel__swiper .swiper-slide-active .project-tile {
+  /* sem scale proprio: quem amplia o ativo e o coverflow do Swiper.
+     Um scale aqui crescia o topo do card durante a transicao e
+     apertava os cantos superiores contra os vizinhos. */
+  transform: none;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* laterais (prev/next): opacidade menor, para o centro dominar a composicao.
+   Quem nao e vizinho nem ativo nem aparece (fica fora do palco). */
+.web-carousel__swiper .swiper-slide-prev .project-tile,
+.web-carousel__swiper .swiper-slide-next .project-tile {
+  opacity: 0.75;
+  filter: brightness(0.68) saturate(0.85);
+  /* vizinhos um pouco abaixo do ativo: abre o respiro no topo e
+     reforca a hierarquia centro > laterais */
+  transform: translateY(10px);
+}
+
+.web-carousel__swiper .swiper-slide-prev:has(.project-tile-button:hover) .project-tile,
+.web-carousel__swiper .swiper-slide-next:has(.project-tile-button:hover) .project-tile {
+  opacity: 0.95;
+  filter: brightness(0.9) saturate(0.95);
+}
+
+/* alem dos vizinhos imediatos: ainda mais recuado (profundidade) */
+.web-carousel__swiper .swiper-slide:not(.swiper-slide-active):not(.swiper-slide-prev):not(.swiper-slide-next) .project-tile {
+  opacity: 0.4;
+  transform: translateY(14px);
+}
+
+/* Caixa unica 16/9 com object-fit: cover; a perspectiva/scale do
+   coverflow da aos slides laterais proporcoes visuais diferentes. */
+.web-carousel__swiper .project-tile-media {
+  aspect-ratio: 16 / 9;
+}
+
+/* Controles proprios abaixo do palco: nao cobrem os slides laterais
+   (importante no mobile) e combinam com a paleta do portfolio. */
+.web-carousel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.web-carousel__nav-button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+
+  width: 46px;
+  height: 46px;
+
+  color: #a6e8ba;
+  background: rgba(12, 17, 16, 0.72);
+  border: 1px solid rgba(166, 232, 186, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.web-carousel__nav-button:hover:not(:disabled) {
+  color: #0c1110;
+  background: #a6e8ba;
+  border-color: #a6e8ba;
+  transform: translateY(-1px);
+}
+
+.web-carousel__nav-button:focus-visible {
+  outline: 2px solid #b9a5ff;
+  outline-offset: 3px;
+}
+
+.web-carousel__nav-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+.web-carousel__nav-button:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.web-carousel__nav-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.web-carousel__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.web-carousel__dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+
+  background: #5f7267;
+  border: 0;
+  border-radius: 999px;
+
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    width 0.25s ease;
+}
+
+.web-carousel__dot:hover {
+  background: #8fb79c;
+}
+
+.web-carousel__dot:focus-visible {
+  outline: 2px solid #b9a5ff;
+  outline-offset: 3px;
+}
+
+.web-carousel__dot.is-active {
+  width: 26px;
+  background: #a6e8ba;
+}
+
+@media (max-width: 560px) {
+  .web-carousel__swiper {
+    padding: 22px 0 14px;
+  }
+
+  .web-carousel__swiper .web-carousel__slide {
+    width: 82%;
+  }
+
+  .web-carousel__swiper--single .web-carousel__slide {
+    width: 100%;
+  }
+
+  .web-carousel__controls {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .web-carousel__nav-button {
+    width: 42px;
+    height: 42px;
+  }
 }

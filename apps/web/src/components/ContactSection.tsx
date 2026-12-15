@@ -14,7 +14,7 @@ export default function ContactSection({ onImageView }: Props) {
     <section id="contato" className="contact-section">
       <div className="contact-container">
         <div className="contact-heading">
-          <span className="contact-label">{t({ pt: "CONTATO / 04", en: "CONTACT / 04" })}</span>
+          <span className="contact-label">{t({ pt: "CONTATO / 05", en: "CONTACT / 05" })}</span>
           <h2>{t({ pt: "Manda um zap", en: "Contact me" })}</h2>
           <p>{t({ pt: "Entre em contato comigo ou confira meus outros projetos.", en: "Get in touch with me or check out my other projects." })}</p>
         </div>
@@ -40,7 +40,7 @@ export default function ContactSection({ onImageView }: Props) {
 
           <div className="contact-business-card">
             <div className="business-card-heading">
-              <span>{t({ pt: "CARTÃO DE VISITAS / 05", en: "BUSINESS CARD / 05" })}</span>
+              <span>{t({ pt: "CARTÃO DE VISITAS / 06", en: "BUSINESS CARD / 06" })}</span>
               <span>↘</span>
             </div>
             <a

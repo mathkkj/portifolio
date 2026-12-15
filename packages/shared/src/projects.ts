@@ -10,7 +10,8 @@ import { sameText } from "./types.js";
  * 3. Pronto: site, mobile e API criam a seção automaticamente.
  *
  * A ordem desta lista e a ordem das seções no site. O numero dos projetos
- * (01, 02, 03...) e calculado automaticamente dentro da categoria.
+ * (01, 02, 03...) e calculado automaticamente na ordem de exibicao do
+ * site inteiro (categoria por categoria), sem repetir entre categorias.
  */
 export const projectCategories: ProjectCategory[] = [
   {
@@ -20,6 +21,15 @@ export const projectCategories: ProjectCategory[] = [
     description: {
       pt: "Uma seleção de projetos que desenvolvi ou participei, explorando programação, Game Design e criação de experiências interativas.",
       en: "A selection of projects I've developed or contributed to, exploring programming, Game Design and interactive experiences.",
+    },
+  },
+  {
+    id: "web",
+    label: sameText("PORTFÓLIO / 02"),
+    title: { pt: "Desenvolvimento Web", en: "Web development" },
+    description: {
+      pt: "Uma seleção de projetos web que desenvolvi, programando no back-end e no front-end, com foco em performance, acessibilidade e UX.",
+      en: "A selection of web projects I've developed, programming both back-end and front-end, with a focus on performance, accessibility and UX.",
     },
   },
 ];
@@ -43,6 +53,7 @@ export const projectCategories: ProjectCategory[] = [
  *   links: [
  *     { kind: "github", url: "https://github.com/...", label: { pt: "Ver no GitHub", en: "View on GitHub" } },
  *     { kind: "itch", url: "https://....itch.io/...", label: { pt: "Jogar no itch.io", en: "Play on itch.io" } },
+ *     { kind: "web", url: "https://meu-site-exemplo.com/", label: { pt: "Visitar site", en: "Visit website" } }, // projetos web: icone de globo + link do site
  *   ],
  *   tags: [sameText("React"), { pt: "Site", en: "Website" }],
  *   gallery: [
@@ -51,12 +62,157 @@ export const projectCategories: ProjectCategory[] = [
  *   github: { owner: "usuario", repo: "repositorio" }, // ou null, se nao tiver repo publico
  * },
  *
- * Nao precisa informar numero: 01, 02, 03... vem da ordem na categoria.
+ * Nao precisa informar numero: 01, 02, 03... vem da ordem de exibicao
+ * no site (ver projectNumber no fim deste arquivo).
  * Coloque os arquivos do projeto em `apps/web/public/assets/projetos/<slug>/`.
  * Se o projeto tiver downloads no itch.io, adicione o par id -> URL em
  * `.github/workflows/atualizar-downloads.yml` (dicionario `projetos`).
  */
 export const projects: Project[] = [
+  {
+    id: "nave-chan",
+    category: "web",
+    title: "NaveChan",
+    summary: {
+      pt: "Fórum experimental anônimo criado para um grupo de amigos do NAVE.",
+      en: "An experimental anonymous forum created for a group of friends from NAVE.",
+    },
+    description: {
+      pt: "Fórum experimental anônimo criado para um grupo de amigos do NAVE, com foco em privacidade e anonimato. Desenvolvido com HTML e CSS para o front-end e o Javascript para o back-end conectado ao Supabase com um PostgreSQL, o projeto explora conceitos de banco de dados e design de interfaces.",
+      en: "An experimental anonymous forum created for a group of friends from NAVE, focusing on privacy and anonymity. Developed with HTML and CSS for the front-end and JavaScript for the back-end connected to Supabase with PostgreSQL, the project explores database concepts and interface design.",
+    },
+    cover: "assets/projetos/navechan/foto-1.png",
+    previewVideo: "assets/projetos/navechan/preview.mp4",
+    links: [
+      {
+        kind: "github",
+        url: "https://github.com/mathkkj/NaveChan",
+        label: { pt: "Ver no GitHub", en: "View on GitHub" },
+      },
+      {
+        kind: "web",
+        url: "https://navechan.netlify.app/",
+        label: { pt: "Visitar site", en: "Visit website" },
+      },
+    ],
+    tags: [
+      sameText("Web Development"),
+      sameText("Javascript"),
+      sameText("HTML & CSS"),
+      sameText("PostgreSQL"),
+      sameText("Supabase"),
+    ],
+    gallery: [
+      {
+        type: "image",
+        src: "assets/projetos/navechan/foto-1.png",
+        alt: "NaveChan - imagem principal",
+        caption: {
+          pt: "Imagem da tela inicial do projeto, com hover, botão de escrever e enviar posts, e a lista de posts do fórum.",
+          en: "Image of the project's main screen, with hover effects, a button to write and submit posts, and the forum's post list.",
+        },
+      },
+      {
+        type: "image",
+        src: "assets/projetos/navechan/mascote.png",
+        alt: "NaveChan - segunda imagem",
+        caption: {
+          pt: "Mascote do site, uma estudante chamada NaveChan.",
+          en: "The site's mascot, a student called NaveChan.",
+        },
+      },
+      {
+        type: "image",
+        src: "assets/projetos/navechan/responder_posts.png",
+        alt: "NaveChan - terceira imagem",
+        caption: {
+          pt: "Feature de responder posts, com a interface de criação de respostas e a visualização do post original.",
+          en: "Feature for replying to posts, with the interface for creating replies and viewing the original post.",
+        },
+      },
+    ],
+    github: { owner: "mathkkj", repo: "NaveChan" },
+  },
+
+  {
+    id: "portifolio",
+    category: "web",
+    title: "Portifolio",
+    summary: {
+      pt: "Meu portfólio pessoal, com projetos, perfil e currículo, exatamente esse site que você está visitando.",
+      en: "My personal portfolio, with projects, profile and resume, exactly this site you are visiting.",
+    },
+    description: {
+      pt: "Meu portfólio pessoal, com projetos, perfil e currículo, exatamente esse site que você está visitando. Desenvolvido com React e TypeScript no front-end, Node.js e Express no back-end, hospedado no Vercel, e com integração de API do Github, Itch.io e ipwhois. O projeto explora conceitos de desenvolvimento web moderno, incluindo SSR, SPA e otimização de performance.",
+      en: "My personal portfolio, with projects, profile and resume, exactly this site you are visiting. Developed with React and TypeScript on the front-end, Node.js and Express on the back-end, hosted on Vercel, and integrated with APIs from Github, Itch.io and ipwhois. The project explores concepts of modern web development, including SSR, SPA and performance optimization.",
+    },
+    cover: "assets/projetos/portifolio/preview.png",
+    previewVideo: "assets/projetos/portifolio/preview.mp4",
+    links: [
+      {
+        kind: "github",
+        url: "https://github.com/mathkkj/portifolio",
+        label: { pt: "Ver no GitHub", en: "View on GitHub" },
+      },
+      {
+        kind: "web",
+        url: "https://mathdev-portifolio.vercel.app/",
+        label: { pt: "Visitar site", en: "Visit website" },
+      },
+    ],
+
+    tags: [
+      { pt: "Desenvolvimento Web", en: "Web Development" },
+      sameText("React"),
+      sameText("TypeScript"),
+      sameText("JavaScript"),
+      sameText("HTML & CSS"),
+      sameText("Node.js"),
+      sameText("Express"),
+      sameText("Vite"),
+      sameText("REST API"),
+      sameText("GitHub API"),
+      sameText("Chart.js"),
+    ],
+    gallery: [
+      {
+        type: "image",
+        src: "assets/projetos/portifolio/preview.png",
+        alt: "Portifolio - imagem principal",
+        caption: {
+          pt: "Imagem da tela inicial do meu portifolio, com hover, personagens flutuando e a lista de projetos.",
+          en: "Image of the main screen of my portfolio, with hover effects, floating characters and the list of projects.",
+        },
+      },
+
+            {
+        type: "image",
+        src: "assets/projetos/portifolio/preview.png",
+        alt: "Portifolio - Github Readme",
+        caption: {
+          pt: "Imagem do meu README.md que eu fiz no github, mostrando algumas funcionalidades. Você pode ver o README completo no meu perfil do github.",
+          en: "Image of my README.md that I made on GitHub, showing some features. You can see the full README in EN or PT-BR on my GitHub profile.",
+        },
+
+              },
+
+            {
+        type: "image",
+        src: "assets/projetos/portifolio/code.png",
+        alt: "Portifolio - API de estatísticas",
+        caption: {
+          pt: "Desenvolvimento de uma API REST com Node.js e Express para agregação de estatísticas de projetos, utilizando processamento assíncrono e consultas paralelas para integrar diferentes fontes de dados em respostas estruturadas.",
+          en: "Development of a REST API with Node.js and Express for aggregating project statistics, using asynchronous processing and parallel queries to integrate different data sources into structured responses.",
+        },
+      },
+
+      
+
+    ],
+    github: { owner: "mathkkj", repo: "portifolio" },
+  },
+
+
   {
     id: "rogue-nave",
     category: "games",
@@ -240,7 +396,7 @@ export const projects: Project[] = [
     ],
     gallery: [
       {
-        
+
         type: "image",
         src: "assets/projetos/distortia/Gameplay_quarto.png",
         alt: "DISTORTIA - imagem 01",
@@ -351,10 +507,20 @@ export function projectsOfCategory(categoryId: string): Project[] {
 
 /**
  * Numero exibido do projeto (01, 02, 03...), calculado pela posicao dele
- * dentro da propria categoria. Assim, reordenar ou adicionar projetos
- * nao exige renumerar nada na mao.
+ * na ordem de exibicao do site inteiro: primeiro os projetos da primeira
+ * categoria de `projectCategories`, depois os da proxima, e assim por
+ * diante. Assim nenhum numero se repete entre categorias (jogos e web
+ * nao tem os dois um "01"), e reordenar/adicionar projetos nao exige
+ * renumerar nada na mao.
  */
 export function projectNumber(project: Project): string {
-  const index = projectsOfCategory(project.category).findIndex((p) => p.id === project.id);
+  const ordered = projectCategories.flatMap((category) =>
+    projectsOfCategory(category.id),
+  );
+  // Projeto com categoria fora da lista entra no fim, na ordem do catalogo.
+  for (const item of projects) {
+    if (!ordered.includes(item)) ordered.push(item);
+  }
+  const index = ordered.findIndex((p) => p.id === project.id);
   return String(Math.max(index, 0) + 1).padStart(2, "0");
 }

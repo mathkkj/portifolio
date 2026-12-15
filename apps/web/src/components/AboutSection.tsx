@@ -35,7 +35,7 @@ export default function AboutSection() {
       <div className="about-container">
         <div className="about-profile" ref={profileRef}>
           <div className="about-heading">
-            <span className="about-label">{t({ pt: "SOBRE / 02", en: "ABOUT / 02" })}</span>
+            <span className="about-label">{t({ pt: "SOBRE / 03", en: "ABOUT / 03" })}</span>
             <h2>{t({ pt: "Sobre mim", en: "About me" })}</h2>
           </div>
 
@@ -69,7 +69,7 @@ export default function AboutSection() {
 
         <div className="about-skills" ref={skillsRef}>
           <div className="about-heading">
-            <span className="about-label">{t({ pt: "HABILIDADES / 03", en: "ABILITIES / 03" })}</span>
+            <span className="about-label">{t({ pt: "HABILIDADES / 04", en: "ABILITIES / 04" })}</span>
             <h2>Soft &amp; Hard Skills</h2>
           </div>
 

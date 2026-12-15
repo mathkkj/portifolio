@@ -2,6 +2,7 @@ import { projectCategories, projectNumber, projectsOfCategory } from "@portifoli
 import type { Project } from "@portifolio/shared";
 import { useLocale } from "../context/LocaleContext";
 import ProjectCard from "./ProjectCard";
+import WebProjectCarousel from "./WebProjectCarousel";
 
 interface Props {
   onOpen: (project: Project, trigger: HTMLElement) => void;
@@ -33,16 +34,22 @@ export default function ProjectsSection({ onOpen }: Props) {
               <h2>{t(category.title)}</h2>
               <p>{t(category.description)}</p>
             </div>
-            <div className="projects-grid" id={categoryIndex === 0 ? "projects-grid" : undefined}>
-              {items.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  numero={projectNumber(project)}
-                  onOpen={onOpen}
-                />
-              ))}
-            </div>
+            {category.id === "web" ? (
+              /* Projetos web nao entram na grade comum: sao exibidos no
+                 carrossel Swiper, que fica sempre aberto (WebProjectCarousel). */
+              <WebProjectCarousel projects={items} onOpen={onOpen} />
+            ) : (
+              <div className="projects-grid" id={categoryIndex === 0 ? "projects-grid" : undefined}>
+                {items.map((project) => (
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    numero={projectNumber(project)}
+                    onOpen={onOpen}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </section>
       ))}

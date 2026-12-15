@@ -5,7 +5,14 @@ export interface LocalizedText {
   en: string;
 }
 
-export type ProjectLinkKind = "github" | "itch";
+/**
+ * Origem do link (define o icone exibido no site):
+ * - "github": repositorio no GitHub;
+ * - "itch": pagina do jogo no itch.io;
+ * - "web": site publicado do projeto (icone de globo, mdi:web).
+ * Para projetos web, crie o link com kind "web" e a url do site.
+ */
+export type ProjectLinkKind = "github" | "itch" | "web";
 
 export interface ProjectLink {
   kind: ProjectLinkKind;
