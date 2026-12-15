@@ -14,11 +14,13 @@ import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
 import ImageViewer from "./components/ImageViewer";
 import type { ViewerImage } from "./components/ImageViewer";
+import { useMouseSound } from "./hooks/useSomMouse";
 
 function Site() {
   const [selected, setSelected] = useState<Project | null>(null);
   const [viewerImage, setViewerImage] = useState<ViewerImage | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const { enabled, setEnabled } = useMouseSound();
 
   useVanillaTilt();
 
@@ -40,6 +42,13 @@ function Site() {
 
   return (
     <>
+      <button
+        type="button"
+        onClick={() => setEnabled((current) => !current)}
+        aria-pressed={enabled}
+      >
+        {enabled ? "Desativar sons" : "Ativar sons"}
+      </button>
       <Loader />
       <ParticlesBackground />
       <FloatingCharacters />
