@@ -187,7 +187,7 @@ export const projects: Project[] = [
 
             {
         type: "image",
-        src: "assets/projetos/portifolio/preview.png",
+        src: "assets/projetos/portifolio/github_readme.png",
         alt: "Portifolio - Github Readme",
         caption: {
           pt: "Imagem do meu README.md que eu fiz no github, mostrando algumas funcionalidades. Você pode ver o README completo no meu perfil do github.",
